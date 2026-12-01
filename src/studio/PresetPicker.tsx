@@ -1,17 +1,18 @@
-import { PRESETS } from '../brands/presets.ts'
+import { ALL_BRANDS, DEFAULT_BRANDS } from '../brands/presets.ts'
 
 interface PresetPickerProps {
-  activeId: string
-  onSelect: (id: string) => void
+  activeId: number
+  onSelect: (id: number) => void
+  onBrowse: () => void
 }
 
-export function PresetPicker({ activeId, onSelect }: PresetPickerProps) {
+export function PresetPicker({ activeId, onSelect, onBrowse }: PresetPickerProps) {
   return (
     <fieldset className="studio-group">
-      <legend>Start from a preset</legend>
+      <legend>Start from a default</legend>
       <p className="studio-hint">Choosing a preset replaces your current edits.</p>
       <div className="studio-presets">
-        {PRESETS.map((preset) => (
+        {DEFAULT_BRANDS.map((preset) => (
           <button
             key={preset.id}
             type="button"
@@ -28,6 +29,9 @@ export function PresetPicker({ activeId, onSelect }: PresetPickerProps) {
           </button>
         ))}
       </div>
+      <button type="button" className="studio-link" onClick={onBrowse}>
+        Browse all {ALL_BRANDS.length} brands
+      </button>
     </fieldset>
   )
 }

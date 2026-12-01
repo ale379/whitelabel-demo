@@ -132,3 +132,13 @@ docs/              screenshots
 **Day 2: components.** Button, Card, OddsTile, both Header variants with mobile menu, both Footer variants, mock data, responsive checks.
 **Day 3: Brand Studio.** Colour, font, radius and layout controls, live preview, contrast checker, localStorage, JSON and CSS export and import.
 **Day 4: quality and publishing.** Tests, accessibility pass, CI workflow, deployment, README with screenshots or a GIF.
+
+
+## Brand ids and overrides (added later)
+
+- **Brand id:** a whole number in increasing order (1 solisbet, 2 nocturnebet, 3 greenbet, 4 amberbet). The id is also the `data-brand` value and names the exported files (`brand-<id>.json`). 0 means not assigned.
+- **Brand files:** presets are JSON files in `src/brands/data/<id>.json`, validated with `parseBrand` in `presets.ts`.
+- **Override stylesheet:** `src/brands/overrides/index.css` is imported last in `src/main.tsx`. One file per brand (`<id>.css`), every selector scoped with `[data-brand='<id>']`. Use it only for what tokens cannot express. Do not move colours, fonts or radius there.
+- **Preview pages:** Brand Studio shows a Lobby page and a Components (style guide) page that use the same components.
+- **Defaults vs library:** Brand Studio offers only three default brands (`DEFAULT_BRAND_IDS` in `src/brands/presets.ts`, currently 1, 2 and 3). All brands live in `src/brands/data/<id>.json`, are discovered with `import.meta.glob`, and are listed on the All brands page (`src/library/`). A new brand needs only a new JSON file named after its id.
+- **Opening a brand:** the library saves it to localStorage, then switches to Studio, which loads the saved brand on mount. This replaces unexported edits, and the page says so.

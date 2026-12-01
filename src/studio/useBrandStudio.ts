@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { PRESETS, findPreset } from '../brands/presets.ts'
+import { DEFAULT_BRANDS, findBrand } from '../brands/presets.ts'
 import type {
   Brand,
   ColorToken,
@@ -13,15 +13,17 @@ import { loadBrand, saveBrand } from '../utils/storage.ts'
 
 /** Holds the brand being edited. It is saved to localStorage on every change. */
 export function useBrandStudio() {
-  const [initial] = useState<Brand>(() => loadBrand() ?? PRESETS[0])
+  const [initial] = useState<Brand>(() => loadBrand() ?? DEFAULT_BRANDS[0])
   const [brand, setBrand] = useState<Brand>(initial)
-  const [basePresetId, setBasePresetId] = useState<string>(
-    () => findPreset(initial.id)?.id ?? PRESETS[0].id,
+  const [basePresetId, setBasePresetId] = useState<number>(
+    () => findBrand(initial.id)?.id ?? DEFAULT_BRANDS[0].id,
   )
 
   useEffect(() => {
     saveBrand(brand)
   }, [brand])
+
+  const setId = (id: number) => setBrand((current) => ({ ...current, id }))
 
   const setName = (name: string) => setBrand((current) => ({ ...current, name }))
 
@@ -45,8 +47,8 @@ export function useBrandStudio() {
   const setFooterVariant = (footerVariant: FooterVariant) =>
     setBrand((current) => ({ ...current, footerVariant }))
 
-  const applyPreset = (id: string) => {
-    const preset = findPreset(id)
+  const applyPreset = (id: number) => {
+    const preset = findBrand(id)
     if (!preset) return
     setBrand(preset)
     setBasePresetId(preset.id)
@@ -59,6 +61,7 @@ export function useBrandStudio() {
   return {
     brand,
     basePresetId,
+    setId,
     setName,
     setColor,
     setFont,

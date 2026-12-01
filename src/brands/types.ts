@@ -35,7 +35,8 @@ export type FooterVariant = (typeof FOOTER_VARIANTS)[number]
 
 /** One complete brand: everything Brand Studio can edit. */
 export interface Brand {
-  id: string
+  /** Positive whole number, assigned in increasing order (1, 2, 3, ...). 0 means not assigned yet. */
+  id: number
   name: string
   colors: Colors
   fontId: FontId

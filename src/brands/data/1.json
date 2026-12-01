@@ -1,0 +1,25 @@
+{
+  "id": 1,
+  "name": "SolisBet",
+  "colors": {
+    "background": "#faf7ff",
+    "text": "#2a1b3d",
+    "surface": "#ffffff",
+    "surfaceText": "#2a1b3d",
+    "primaryBackground": "#6d28d9",
+    "primaryText": "#ffffff",
+    "secondaryBackground": "#ede4ff",
+    "secondaryText": "#3b1d6e",
+    "accentBackground": "#fb923c",
+    "accentText": "#2a1b3d"
+  },
+  "fontId": "nunito",
+  "radius": {
+    "button": 32,
+    "card": 32,
+    "input": 32,
+    "tile": 32
+  },
+  "headerVariant": "classic",
+  "footerVariant": "columns"
+}

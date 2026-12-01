@@ -1,0 +1,27 @@
+/* Brand 4: AmberBet. Only things the tokens cannot do. */
+
+/* Gold gradient on the main button, with a stronger hover. */
+[data-brand='4'] .wl-button--primary:not(:disabled) {
+  background-image: linear-gradient(180deg, #ffd35c 0%, #f2b01e 55%, #d99408 100%);
+  box-shadow: 0 2px 0 #9a6500;
+}
+
+[data-brand='4'] .wl-button--primary:not(:disabled):hover {
+  background-image: linear-gradient(180deg, #ffe08a 0%, #ffbe2e 55%, #e8a010 100%);
+}
+
+/* Navigation in capitals with wide spacing. */
+[data-brand='4'] .wl-header__nav a {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8125rem;
+}
+
+/* Gold hairline under the header and above the footer. */
+[data-brand='4'] .wl-header {
+  border-bottom: 2px solid #f2b01e;
+}
+
+[data-brand='4'] .wl-footer {
+  border-top: 2px solid #f2b01e;
+}

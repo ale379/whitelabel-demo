@@ -1,0 +1,25 @@
+{
+  "id": 4,
+  "name": "AmberBet",
+  "colors": {
+    "background": "#14100c",
+    "text": "#f6efe4",
+    "surface": "#221a13",
+    "surfaceText": "#f6efe4",
+    "primaryBackground": "#f2b01e",
+    "primaryText": "#1a1208",
+    "secondaryBackground": "#3b2d20",
+    "secondaryText": "#f6efe4",
+    "accentBackground": "#c8283c",
+    "accentText": "#ffffff"
+  },
+  "fontId": "merriweather",
+  "radius": {
+    "button": 8,
+    "card": 8,
+    "input": 8,
+    "tile": 8
+  },
+  "headerVariant": "compact",
+  "footerVariant": "columns"
+}

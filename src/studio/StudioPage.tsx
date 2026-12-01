@@ -39,10 +39,11 @@ const VIEWS = [
 
 type ViewId = (typeof VIEWS)[number]['id']
 
-export function StudioPage() {
+export function StudioPage({ onBrowseBrands }: { onBrowseBrands: () => void }) {
   const studio = useBrandStudio()
   const { brand } = studio
   const nameId = useId()
+  const brandIdFieldId = useId()
   const [previewId, setPreviewId] = useState<PreviewWidthId>('desktop')
   const [view, setView] = useState<ViewId>('lobby')
   const preview = PREVIEW_WIDTHS.find((option) => option.id === previewId) ?? PREVIEW_WIDTHS[2]
@@ -63,7 +64,11 @@ export function StudioPage() {
             </p>
           </header>
 
-          <PresetPicker activeId={studio.basePresetId} onSelect={studio.applyPreset} />
+          <PresetPicker
+            activeId={studio.basePresetId}
+            onSelect={studio.applyPreset}
+            onBrowse={onBrowseBrands}
+          />
 
           <div className="studio-group">
             <label htmlFor={nameId} className="studio-label">
@@ -77,6 +82,29 @@ export function StudioPage() {
               maxLength={40}
               onChange={(event) => studio.setName(event.target.value)}
             />
+          </div>
+
+          <div className="studio-group">
+            <label htmlFor={brandIdFieldId} className="studio-label">
+              Brand ID
+            </label>
+            <input
+              id={brandIdFieldId}
+              type="number"
+              className="studio-text"
+              min={1}
+              step={1}
+              value={brand.id === 0 ? '' : brand.id}
+              placeholder="Next free number"
+              onChange={(event) => {
+                const next = Math.floor(Number(event.target.value))
+                studio.setId(Number.isSafeInteger(next) && next > 0 ? next : 0)
+              }}
+            />
+            <p className="studio-hint">
+              Whole numbers in increasing order. The ID names the exported files and scopes the CSS
+              (<code>data-brand</code>).
+            </p>
           </div>
 
           <section className="studio-section" aria-labelledby="studio-colours">

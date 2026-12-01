@@ -15,12 +15,10 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
-export function slugify(name: string): string {
-  const slug = name
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-  return slug || 'custom'
+/** Brand ids are whole numbers. Older files with a text id load as 0 (not assigned). */
+function parseId(value: unknown): number {
+  const id = typeof value === 'string' && /^\d+$/.test(value.trim()) ? Number(value) : value
+  return typeof id === 'number' && Number.isSafeInteger(id) && id > 0 ? id : 0
 }
 
 function oneOf<T extends string>(options: readonly T[], value: unknown): T | null {
@@ -72,7 +70,7 @@ export function parseBrand(input: unknown): ParseResult {
   return {
     ok: true,
     brand: {
-      id: slugify(typeof input.id === 'string' && input.id ? input.id : name),
+      id: parseId(input.id),
       name,
       colors,
       fontId,

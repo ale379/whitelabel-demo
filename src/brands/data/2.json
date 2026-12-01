@@ -1,0 +1,25 @@
+{
+  "id": 2,
+  "name": "NocturneBet",
+  "colors": {
+    "background": "#0b1230",
+    "text": "#f5f7ff",
+    "surface": "#131d45",
+    "surfaceText": "#ffffff",
+    "primaryBackground": "#d6197a",
+    "primaryText": "#ffffff",
+    "secondaryBackground": "#ffffff",
+    "secondaryText": "#0b1230",
+    "accentBackground": "#5b7cff",
+    "accentText": "#0b1230"
+  },
+  "fontId": "space-grotesk",
+  "radius": {
+    "button": 16,
+    "card": 16,
+    "input": 16,
+    "tile": 16
+  },
+  "headerVariant": "compact",
+  "footerVariant": "minimal"
+}

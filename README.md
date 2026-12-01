@@ -4,7 +4,7 @@ One React component library, any brand. This is a multi-brand theming demo: desi
 
 The demo brands, game names and artwork are all invented. There is no real betting logic, authentication or payments.
 
-![Brand Studio with the SolisBet preset](docs/screenshots/studio-solisbet.png)
+![Brand Studio with the SolisBet preset](docs/screenshots/studio-1-solisbet.png)
 
 ## Why this exists
 
@@ -17,20 +17,29 @@ White-label products ship the same frontend to many brands. Each brand needs its
 ## Features
 
 - **Brand Studio**: ten colours in five pairs (page, surface, primary, secondary, accent), five self-hosted fonts, a border radius for buttons, cards, inputs and tiles, two header and two footer variants.
-- **Presets**: SolisBet (light, purple and orange, 32px corners), NocturneBet (dark navy, pink and white, 16px corners) and GreenBet (dark with a green accent, sharp corners).
+- **Brand library**: every JSON file in `src/brands/data/` is a brand and is found automatically. The **All brands** page lists them with a live mini preview, search by name or ID, and sorting. It stays usable with dozens of brands.
+- **Three defaults**: Brand Studio offers only SolisBet (1, light, purple and orange, 32px corners), NocturneBet (2, dark navy, pink and white, 16px corners) and GreenBet (3, dark with a green accent, sharp corners) as quick starts. The rest, such as AmberBet (4, dark brown and gold, serif font, with a CSS override file), are one click away in the library.
 - **Live preview**: a casino lobby with game rows, a search box, a jackpot banner and a join dialog. Switch between Mobile (360px), Tablet (768px) and Desktop widths.
 - **Component style guide**: typography, colours, buttons, cards, odds tiles, inputs, badges, game tiles, jackpot banner and dialog, each in its states.
 - **Contrast checker**: every colour pair shows its WCAG ratio (AA and AAA). Failing pairs warn but never block export.
-- **Export and import**: `brand.json` (re-importable) and `tokens.css`. Reset returns to the preset. Edits are saved in the browser.
+- **Export and import**: `brand-<id>.json` (re-importable) and `brand-<id>.tokens.css`. Reset returns to the preset. Edits are saved in the browser.
 - **No runtime font requests**: fonts come from `@fontsource` packages, not Google Fonts.
 
-| SolisBet | NocturneBet | GreenBet |
-| --- | --- | --- |
-| ![SolisBet](docs/screenshots/studio-solisbet.png) | ![NocturneBet](docs/screenshots/studio-nocturnebet.png) | ![GreenBet](docs/screenshots/studio-greenbet.png) |
-
-| Component style guide | Mobile preview |
+| 1 SolisBet | 2 NocturneBet |
 | --- | --- |
-| ![Components page](docs/screenshots/components.png) | ![Mobile preview](docs/screenshots/mobile.png) |
+| ![SolisBet](docs/screenshots/studio-1-solisbet.png) | ![NocturneBet](docs/screenshots/studio-2-nocturnebet.png) |
+
+| 3 GreenBet | 4 AmberBet |
+| --- | --- |
+| ![GreenBet](docs/screenshots/studio-3-greenbet.png) | ![AmberBet](docs/screenshots/studio-4-amberbet.png) |
+
+| All brands page | Component style guide |
+| --- | --- |
+| ![All brands](docs/screenshots/brands.png) | ![Components page](docs/screenshots/components.png) |
+
+| Mobile preview |
+| --- |
+| ![Mobile preview](docs/screenshots/mobile.png) |
 
 ## Quick start
 
@@ -51,11 +60,11 @@ npm run preview  # serve the production build
 
 ## How it works
 
-A brand is a plain object:
+A brand is a plain JSON file. Its `id` is a whole number, assigned in increasing order (1, 2, 3, ...):
 
 ```json
 {
-  "id": "greenbet",
+  "id": 3,
   "name": "GreenBet",
   "colors": {
     "background": "#06050a",
@@ -90,7 +99,7 @@ Components only read these variables. They never contain a colour, font or radiu
 Exported `tokens.css` looks like this:
 
 ```css
-[data-brand='greenbet'] {
+[data-brand='3'] {
   --color-background: #06050a;
   --color-primary-background: #14141a;
   --font-family: 'Barlow Condensed', system-ui, sans-serif;
@@ -99,11 +108,26 @@ Exported `tokens.css` looks like this:
 }
 ```
 
+## Adding a brand
+
+1. Copy the last file in `src/brands/data/` and name it with the next number, for example `5.json`. Set `"id": 5` and change the name, colours, font, radius and variants. Or build it in Brand Studio, set the Brand ID, press **Export JSON**, and save the file there as `5.json`.
+2. That is all. The file is discovered automatically and appears on the **All brands** page. Invalid files, duplicate ids, or a file name that does not match its id fail at startup with a readable message.
+3. Only if the tokens cannot express a design detail, add `src/brands/overrides/5.css` and list it in `src/brands/overrides/index.css`.
+
+To change which three brands Brand Studio offers as defaults, edit `DEFAULT_BRAND_IDS` in `src/brands/presets.ts`.
+
+### Override stylesheet
+
+`src/brands/overrides/index.css` is imported last in `src/main.tsx`, after the tokens and the components, so anything in it wins. It is the escape hatch for the worst case, such as a gradient button or capital-letter navigation. Every rule is scoped with `[data-brand='<id>']`, so other brands are never affected. Brand 4 (AmberBet) shows the pattern. Overrides live outside the brand JSON, so Brand Studio does not export them.
+
 ## Project structure
 
 ```
 src/
-  brands/       brand types, presets, font list and font imports
+  library/      the All brands page (search, sort, mini previews)
+  brands/       brand types, brand loader, font list and font imports
+    data/       one JSON file per brand, named after its id (1.json, 2.json, ...)
+    overrides/  per-brand CSS that loads last (index.css, 4.css)
   components/   Button, Card, Input, OddsTile, GameTile, GameRow, GameArt,
                 Header, Footer, Logo, JackpotBanner, JoinDialog, components.css
   data/         games.json (fictional games for the lobby)

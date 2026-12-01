@@ -1,1 +1,50 @@
-/* Intentionally empty. Styles live next to their components. */
+:root {
+  --app-nav-height: 48px;
+}
+
+.app-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--app-nav-height);
+  padding: 0 16px;
+  background: #1b1f27;
+  color: #fff;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+}
+
+.app-nav__title {
+  margin-right: 12px;
+  font-weight: 700;
+}
+
+.app-nav__tab {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: #cfd4dc;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.app-nav__tab:hover {
+  color: #fff;
+}
+
+.app-nav__tab[aria-current='page'] {
+  border-color: #6b76e0;
+  background: #2b3140;
+  color: #fff;
+}
+
+.app-nav__tab:focus-visible {
+  outline: 3px solid #9aa4ff;
+  outline-offset: 2px;
+}

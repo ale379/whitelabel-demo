@@ -1,0 +1,25 @@
+{
+  "id": 3,
+  "name": "GreenBet",
+  "colors": {
+    "background": "#06050a",
+    "text": "#fcfdfc",
+    "surface": "#14141a",
+    "surfaceText": "#f7f7f7",
+    "primaryBackground": "#14141a",
+    "primaryText": "#ffffff",
+    "secondaryBackground": "#14141a",
+    "secondaryText": "#ffffff",
+    "accentBackground": "#5fcd30",
+    "accentText": "#0f2a1a"
+  },
+  "fontId": "barlow-condensed",
+  "radius": {
+    "button": 0,
+    "card": 0,
+    "input": 2,
+    "tile": 0
+  },
+  "headerVariant": "classic",
+  "footerVariant": "minimal"
+}

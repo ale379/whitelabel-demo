@@ -1,72 +1,39 @@
+import { parseBrand } from '../utils/validateBrand.ts'
 import type { Brand } from './types.ts'
 
 /**
- * Three fictional preset brands. Names, colours and logos are invented.
- * Rename freely, and make sure a name does not match a real brand.
+ * Every brand is a JSON file in ./data named after its id (1.json, 2.json, ...).
+ * They are discovered automatically: to add a brand, drop a new file in that folder.
+ * No other code change is needed. All names, colours and logos are invented.
  */
-export const PRESETS: readonly Brand[] = [
-  {
-    id: 'solisbet',
-    name: 'SolisBet',
-    colors: {
-      background: '#faf7ff',
-      text: '#2a1b3d',
-      surface: '#ffffff',
-      surfaceText: '#2a1b3d',
-      primaryBackground: '#6d28d9',
-      primaryText: '#ffffff',
-      secondaryBackground: '#ede4ff',
-      secondaryText: '#3b1d6e',
-      accentBackground: '#fb923c',
-      accentText: '#2a1b3d',
-    },
-    fontId: 'nunito',
-    radius: { button: 32, card: 32, input: 32, tile: 32 },
-    headerVariant: 'classic',
-    footerVariant: 'columns',
-  },
-  {
-    id: 'nocturnebet',
-    name: 'NocturneBet',
-    colors: {
-      background: '#0b1230',
-      text: '#f5f7ff',
-      surface: '#131d45',
-      surfaceText: '#ffffff',
-      primaryBackground: '#d6197a',
-      primaryText: '#ffffff',
-      secondaryBackground: '#ffffff',
-      secondaryText: '#0b1230',
-      accentBackground: '#5b7cff',
-      accentText: '#0b1230',
-    },
-    fontId: 'space-grotesk',
-    radius: { button: 16, card: 16, input: 16, tile: 16 },
-    headerVariant: 'compact',
-    footerVariant: 'minimal',
-  },
-  {
-    id: 'greenbet',
-    name: 'GreenBet',
-    colors: {
-      background: '#06050a',
-      text: '#fcfdfc',
-      surface: '#14141a',
-      surfaceText: '#f7f7f7',
-      primaryBackground: '#14141a',
-      primaryText: '#ffffff',
-      secondaryBackground: '#14141a',
-      secondaryText: '#ffffff',
-      accentBackground: '#5fcd30',
-      accentText: '#0f2a1a',
-    },
-    fontId: 'barlow-condensed',
-    radius: { button: 0, card: 0, input: 2, tile: 0 },
-    headerVariant: 'classic',
-    footerVariant: 'minimal',
-  },
-]
+const modules = import.meta.glob<unknown>('./data/*.json', { eager: true, import: 'default' })
 
-export function findPreset(id: string): Brand | undefined {
-  return PRESETS.find((preset) => preset.id === id)
+function loadAll(): readonly Brand[] {
+  const brands = Object.entries(modules).map(([path, source]) => {
+    const result = parseBrand(source)
+    if (!result.ok) throw new Error(`Invalid brand file ${path}: ${result.error}`)
+    const fileName = path.split('/').pop()
+    if (result.brand.id === 0 || fileName !== `${result.brand.id}.json`) {
+      throw new Error(`Brand file ${path} must be named after its id, for example ${result.brand.id || 5}.json.`)
+    }
+    return result.brand
+  })
+  const ids = new Set(brands.map((brand) => brand.id))
+  if (ids.size !== brands.length) throw new Error('Two brand files share the same id.')
+  return brands.sort((a, b) => a.id - b.id)
+}
+
+/** The full library, sorted by id. */
+export const ALL_BRANDS: readonly Brand[] = loadAll()
+
+/** The three brands offered as quick starting points in Brand Studio. */
+export const DEFAULT_BRAND_IDS: readonly number[] = [1, 2, 3]
+
+export const DEFAULT_BRANDS: readonly Brand[] = DEFAULT_BRAND_IDS.flatMap((id) => {
+  const brand = ALL_BRANDS.find((candidate) => candidate.id === id)
+  return brand ? [brand] : []
+})
+
+export function findBrand(id: number): Brand | undefined {
+  return ALL_BRANDS.find((brand) => brand.id === id)
 }
