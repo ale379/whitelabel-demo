@@ -1,0 +1,11 @@
+// Self-hosted fonts: no runtime requests to Google Fonts.
+import '@fontsource/inter/400.css'
+import '@fontsource/inter/700.css'
+import '@fontsource/nunito/400.css'
+import '@fontsource/nunito/700.css'
+import '@fontsource/merriweather/400.css'
+import '@fontsource/merriweather/700.css'
+import '@fontsource/barlow-condensed/400.css'
+import '@fontsource/barlow-condensed/700.css'
+import '@fontsource/space-grotesk/400.css'
+import '@fontsource/space-grotesk/700.css'

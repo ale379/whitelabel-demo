@@ -1,0 +1,188 @@
+[
+  {
+    "id": "featured",
+    "title": "Featured games",
+    "games": [
+      {
+        "id": "g1",
+        "title": "Moon Wolves",
+        "hue": 265,
+        "tag": "Hot",
+        "art": "wolf"
+      },
+      {
+        "id": "g2",
+        "title": "Crystal Reels",
+        "hue": 195,
+        "art": "gems"
+      },
+      {
+        "id": "g3",
+        "title": "Lucky Piglets",
+        "hue": 320,
+        "tag": "New",
+        "art": "pig"
+      },
+      {
+        "id": "g4",
+        "title": "Desert Raider",
+        "hue": 28,
+        "art": "pyramid"
+      },
+      {
+        "id": "g5",
+        "title": "Bone Yard Pups",
+        "hue": 12,
+        "art": "dog"
+      },
+      {
+        "id": "g6",
+        "title": "Golden Legion",
+        "hue": 45,
+        "art": "helmet"
+      },
+      {
+        "id": "g7",
+        "title": "Frost Giants",
+        "hue": 210,
+        "tag": "New",
+        "art": "snowflake"
+      }
+    ]
+  },
+  {
+    "id": "slots",
+    "title": "Most played slots",
+    "games": [
+      {
+        "id": "s1",
+        "title": "Fruit Avenue",
+        "hue": 48,
+        "art": "fruit"
+      },
+      {
+        "id": "s2",
+        "title": "Antler Gold",
+        "hue": 285,
+        "art": "stag"
+      },
+      {
+        "id": "s3",
+        "title": "Eagle Strike",
+        "hue": 200,
+        "tag": "Hot",
+        "art": "eagle"
+      },
+      {
+        "id": "s4",
+        "title": "Night Driver",
+        "hue": 350,
+        "art": "car"
+      },
+      {
+        "id": "s5",
+        "title": "Wolf Legend",
+        "hue": 255,
+        "art": "wolf"
+      },
+      {
+        "id": "s6",
+        "title": "Orchard Feast",
+        "hue": 130,
+        "art": "apple"
+      },
+      {
+        "id": "s7",
+        "title": "Pirate Bay Bonanza",
+        "hue": 175,
+        "art": "skull"
+      }
+    ]
+  },
+  {
+    "id": "table",
+    "title": "Table games",
+    "games": [
+      {
+        "id": "t1",
+        "title": "Classic Blackjack",
+        "hue": 150,
+        "art": "cards"
+      },
+      {
+        "id": "t2",
+        "title": "European Roulette",
+        "hue": 5,
+        "art": "roulette"
+      },
+      {
+        "id": "t3",
+        "title": "Baccarat Royale",
+        "hue": 230,
+        "art": "crown"
+      },
+      {
+        "id": "t4",
+        "title": "Three Card Poker",
+        "hue": 160,
+        "tag": "New",
+        "art": "cards"
+      },
+      {
+        "id": "t5",
+        "title": "Casino Hold'em",
+        "hue": 280,
+        "art": "chips"
+      },
+      {
+        "id": "t6",
+        "title": "Sic Bo Dragon",
+        "hue": 20,
+        "art": "dice"
+      }
+    ]
+  },
+  {
+    "id": "instant",
+    "title": "Instant wins",
+    "games": [
+      {
+        "id": "i1",
+        "title": "Rocket Crash",
+        "hue": 340,
+        "tag": "Hot",
+        "art": "rocket"
+      },
+      {
+        "id": "i2",
+        "title": "Mines Field",
+        "hue": 100,
+        "art": "bomb"
+      },
+      {
+        "id": "i3",
+        "title": "Plinko Peak",
+        "hue": 215,
+        "art": "plinko"
+      },
+      {
+        "id": "i4",
+        "title": "Scratch Stars",
+        "hue": 55,
+        "art": "star"
+      },
+      {
+        "id": "i5",
+        "title": "Dice Duel",
+        "hue": 295,
+        "art": "dice"
+      },
+      {
+        "id": "i6",
+        "title": "Coin Flip Quest",
+        "hue": 35,
+        "art": "coin"
+      }
+    ]
+  }
+]

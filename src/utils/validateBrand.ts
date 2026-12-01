@@ -1,0 +1,84 @@
+import {
+  COLOR_TOKENS,
+  FONT_IDS,
+  FOOTER_VARIANTS,
+  HEADER_VARIANTS,
+  MAX_RADIUS,
+  RADIUS_GROUPS,
+} from '../brands/types.ts'
+import type { Brand, Colors, FontId, FooterVariant, HeaderVariant, Radius } from '../brands/types.ts'
+import { normalizeHex } from './contrast.ts'
+
+export type ParseResult = { ok: true; brand: Brand } | { ok: false; error: string }
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+export function slugify(name: string): string {
+  const slug = name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+  return slug || 'custom'
+}
+
+function oneOf<T extends string>(options: readonly T[], value: unknown): T | null {
+  return typeof value === 'string' && (options as readonly string[]).includes(value)
+    ? (value as T)
+    : null
+}
+
+/** Validates unknown data (imported JSON, localStorage) and returns a clean Brand or a readable error. */
+export function parseBrand(input: unknown): ParseResult {
+  if (!isRecord(input)) return { ok: false, error: 'The file is not a brand object.' }
+
+  const name = typeof input.name === 'string' ? input.name.trim() : ''
+  if (name.length === 0 || name.length > 40) {
+    return { ok: false, error: 'The brand needs a name of 1 to 40 characters.' }
+  }
+
+  if (!isRecord(input.colors)) return { ok: false, error: 'Missing "colors".' }
+  const colors = {} as Colors
+  for (const token of COLOR_TOKENS) {
+    const raw = input.colors[token]
+    const hex = typeof raw === 'string' ? normalizeHex(raw) : null
+    if (!hex) return { ok: false, error: `Colour "${token}" is missing or not a valid hex value.` }
+    colors[token] = hex
+  }
+
+  const fontId: FontId | null = oneOf(FONT_IDS, input.fontId)
+  if (!fontId) return { ok: false, error: `"fontId" must be one of: ${FONT_IDS.join(', ')}.` }
+
+  if (!isRecord(input.radius)) return { ok: false, error: 'Missing "radius".' }
+  const radius = {} as Radius
+  for (const group of RADIUS_GROUPS) {
+    const raw = input.radius[group]
+    if (typeof raw !== 'number' || !Number.isFinite(raw) || raw < 0 || raw > MAX_RADIUS) {
+      return { ok: false, error: `Radius "${group}" must be a number from 0 to ${MAX_RADIUS}.` }
+    }
+    radius[group] = Math.round(raw)
+  }
+
+  const headerVariant: HeaderVariant | null = oneOf(HEADER_VARIANTS, input.headerVariant)
+  if (!headerVariant) {
+    return { ok: false, error: `"headerVariant" must be one of: ${HEADER_VARIANTS.join(', ')}.` }
+  }
+  const footerVariant: FooterVariant | null = oneOf(FOOTER_VARIANTS, input.footerVariant)
+  if (!footerVariant) {
+    return { ok: false, error: `"footerVariant" must be one of: ${FOOTER_VARIANTS.join(', ')}.` }
+  }
+
+  return {
+    ok: true,
+    brand: {
+      id: slugify(typeof input.id === 'string' && input.id ? input.id : name),
+      name,
+      colors,
+      fontId,
+      radius,
+      headerVariant,
+      footerVariant,
+    },
+  }
+}
