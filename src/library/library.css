@@ -151,6 +151,19 @@
   font-weight: 700;
 }
 
+.library-mini__bar .wl-logo {
+  font-size: 13px;
+}
+
+.library-mini__bar .wl-logo--custom > svg {
+  height: 22px;
+}
+
+.library-mini__bar .wl-logo__mark {
+  width: 18px;
+  height: 18px;
+}
+
 .library-mini__body {
   display: grid;
   gap: 6px;

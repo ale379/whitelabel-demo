@@ -14,8 +14,6 @@ import { isArtId } from '../components/artIds.ts'
 import categories from '../data/games.json'
 import '../components/components.css'
 
-const NAV_ITEMS = ['Home', 'Casino', 'Live casino', 'Table games', 'Instant', 'Promotions'] as const
-
 const FOOTER_GROUPS: readonly FooterGroup[] = [
   { title: 'Company', links: ['About', 'Careers', 'Contact'] },
   { title: 'Support', links: ['Help centre', 'Responsible play', 'Verification'] },
@@ -37,7 +35,12 @@ export function DemoPage({ brand }: { brand: Brand }) {
 
   return (
     <div className="wl-root" data-brand={brand.id} style={brandToStyle(brand)}>
-      <Header brandName={brand.name} variant={brand.headerVariant} navItems={NAV_ITEMS} />
+      <Header
+        brandName={brand.name}
+        logoSvg={brand.logoSvg}
+        variant={brand.headerVariant}
+        navItems={brand.menu.filter((item) => item.trim() !== '')}
+      />
 
       <main className="wl-demo">
         <section className="wl-promo" aria-labelledby="demo-promo">
@@ -87,7 +90,12 @@ export function DemoPage({ brand }: { brand: Brand }) {
 
       <JoinDialog open={joinOpen} onClose={() => setJoinOpen(false)} brandName={brand.name} />
 
-      <Footer brandName={brand.name} variant={brand.footerVariant} groups={FOOTER_GROUPS} />
+      <Footer
+        brandName={brand.name}
+        logoSvg={brand.logoSvg}
+        variant={brand.footerVariant}
+        groups={FOOTER_GROUPS}
+      />
     </div>
   )
 }

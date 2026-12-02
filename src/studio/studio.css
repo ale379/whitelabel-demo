@@ -355,6 +355,47 @@
   font-weight: 700;
 }
 
+.studio-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.studio-menu {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.studio-menu__row {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: 4px;
+}
+
+.studio-menu__row .studio-text {
+  min-width: 0;
+}
+
+.studio-menu__row .studio-button--small {
+  min-width: 32px;
+  padding: 0 6px;
+}
+
+.studio-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.studio-export__buttons > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .studio-hidden {
   position: absolute;
   width: 1px;

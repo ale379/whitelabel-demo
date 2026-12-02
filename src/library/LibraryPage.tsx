@@ -3,6 +3,7 @@ import { ALL_BRANDS, DEFAULT_BRAND_IDS } from '../brands/presets.ts'
 import { FONT_OPTIONS } from '../brands/fonts.ts'
 import type { Brand } from '../brands/types.ts'
 import { brandToStyle } from '../theme/cssVars.ts'
+import { Logo } from '../components/Logo.tsx'
 import './library.css'
 
 type SortKey = 'id' | 'name'
@@ -11,7 +12,9 @@ type SortKey = 'id' | 'name'
 function MiniPreview({ brand }: { brand: Brand }) {
   return (
     <div className="library-mini" data-brand={brand.id} style={brandToStyle(brand)} aria-hidden="true">
-      <div className="library-mini__bar">{brand.name}</div>
+      <div className="library-mini__bar">
+        <Logo name={brand.name} svg={brand.logoSvg} />
+      </div>
       <div className="library-mini__body">
         <div className="library-mini__hero">Play</div>
         <div className="library-mini__row">
@@ -52,7 +55,7 @@ export function LibraryPage({ onOpen }: LibraryPageProps) {
           <h1>Brands</h1>
           <p className="library__hint">
             {ALL_BRANDS.length} {ALL_BRANDS.length === 1 ? 'brand' : 'brands'} in this project. Add one
-            by saving a JSON file in <code>src/brands/data/</code> named after its ID.
+            by adding a folder to <code>src/brands/</code> named after its ID.
           </p>
         </div>
         <div className="library__tools">

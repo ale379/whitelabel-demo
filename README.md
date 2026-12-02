@@ -11,18 +11,18 @@ The demo brands, game names and artwork are all invented. There is no real betti
 White-label products ship the same frontend to many brands. Each brand needs its own colours, typography and shape, and sometimes a different header or footer layout, without forking the code. This project shows one way to do that:
 
 - One set of components, no per-brand CSS.
-- A brand is a small JSON file, validated on import.
+- A brand is a folder of plain files (tokens, menu, logo), validated at startup.
 - Tokens are CSS custom properties, so switching brand needs no rebuild and no re-render of the component tree.
 
 ## Features
 
-- **Brand Studio**: ten colours in five pairs (page, surface, primary, secondary, accent), five self-hosted fonts, a border radius for buttons, cards, inputs and tiles, two header and two footer variants.
-- **Brand library**: every JSON file in `src/brands/data/` is a brand and is found automatically. The **All brands** page lists them with a live mini preview, search by name or ID, and sorting. It stays usable with dozens of brands.
+- **Brand Studio**: ten colours in five pairs (page, surface, primary, secondary, accent), five self-hosted fonts, a border radius for buttons, cards, inputs and tiles, two header and two footer variants, and an editable main menu.
+- **Brand library**: every folder in `src/brands/` named after a brand id is a brand and is found automatically. The **All brands** page lists them with a live mini preview, search by name or ID, and sorting. It stays usable with dozens of brands.
 - **Three defaults**: Brand Studio offers only SolisBet (1, light, purple and orange, 32px corners), NocturneBet (2, dark navy, pink and white, 16px corners) and GreenBet (3, dark with a green accent, sharp corners) as quick starts. The rest, such as AmberBet (4, dark brown and gold, serif font, with a CSS override file), are one click away in the library.
 - **Live preview**: a casino lobby with game rows, a search box, a jackpot banner and a join dialog. Switch between Mobile (360px), Tablet (768px) and Desktop widths.
 - **Component style guide**: typography, colours, buttons, cards, odds tiles, inputs, badges, game tiles, jackpot banner and dialog, each in its states.
 - **Contrast checker**: every colour pair shows its WCAG ratio (AA and AAA). Failing pairs warn but never block export.
-- **Export and import**: `brand-<id>.json` (re-importable) and `brand-<id>.tokens.css`. Reset returns to the preset. Edits are saved in the browser.
+- **Export and import**: `brand-<id>.json` and `menu-<id>.json` (both re-importable) and `brand-<id>.tokens.css`. Reset returns to the preset. Edits are saved in the browser.
 - **No runtime font requests**: fonts come from `@fontsource` packages, not Google Fonts.
 
 | 1 SolisBet | 2 NocturneBet |
@@ -60,7 +60,16 @@ npm run preview  # serve the production build
 
 ## How it works
 
-A brand is a plain JSON file. Its `id` is a whole number, assigned in increasing order (1, 2, 3, ...):
+A brand is a folder, `src/brands/<id>/`, with three files and one optional one:
+
+| File | What it holds |
+| --- | --- |
+| `brand.json` | Design tokens and the header and footer variants (below) |
+| `menu.json` | Main navigation: `{ "items": ["Home", "Casino", ...] }`, 1 to 8 items |
+| `logo.svg` | The logo, with the designer's own colours |
+| `overrides.css` | Optional CSS for what tokens cannot express (see below) |
+
+The `id` in `brand.json` is a whole number, assigned in increasing order (1, 2, 3, ...):
 
 ```json
 {
@@ -110,15 +119,21 @@ Exported `tokens.css` looks like this:
 
 ## Adding a brand
 
-1. Copy the last file in `src/brands/data/` and name it with the next number, for example `5.json`. Set `"id": 5` and change the name, colours, font, radius and variants. Or build it in Brand Studio, set the Brand ID, press **Export JSON**, and save the file there as `5.json`.
-2. That is all. The file is discovered automatically and appears on the **All brands** page. Invalid files, duplicate ids, or a file name that does not match its id fail at startup with a readable message.
-3. Only if the tokens cannot express a design detail, add `src/brands/overrides/5.css` and list it in `src/brands/overrides/index.css`.
+1. Copy the last folder in `src/brands/` and name it with the next number, for example `5`. In `brand.json` set `"id": 5` and change the name, colours, font, radius and variants. Edit `menu.json`, and replace `logo.svg` with the new logo. Or build the brand in Brand Studio, set the Brand ID, and press **Export brand** and **Export menu**. Save the files in the folder as `brand.json` and `menu.json`.
+2. That is all. The folder is discovered automatically and appears on the **All brands** page. A missing file, an invalid file, a folder name that does not match the id, or an unsafe logo fails at startup with a readable message.
+3. Only if the tokens cannot express a design detail, add `src/brands/5/overrides.css`. It is loaded automatically.
 
 To change which three brands Brand Studio offers as defaults, edit `DEFAULT_BRAND_IDS` in `src/brands/presets.ts`.
 
+### Logo
+
+`logo.svg` is a normal designer export and keeps its own colours. Nothing is rewritten, so there is no rule about colour variables. The logo is inlined into the page, so it must be a single `<svg>` with a `viewBox`, sized in CSS by height. It cannot contain scripts, links to other files or a `<style>` block (class names would leak into other brands; export with inline attributes instead). Ids such as gradients are prefixed per brand automatically, so two logos never clash. Because the colours are fixed, a logo has to read on the brand's header and footer backgrounds. The demo logos use a small plate behind the wordmark for this.
+
+Brand Studio does not edit the logo. Opening a brand loads its logo, and it stays with the brand you are editing.
+
 ### Override stylesheet
 
-`src/brands/overrides/index.css` is imported last in `src/main.tsx`, after the tokens and the components, so anything in it wins. It is the escape hatch for the worst case, such as a gradient button or capital-letter navigation. Every rule is scoped with `[data-brand='<id>']`, so other brands are never affected. Brand 4 (AmberBet) shows the pattern. Overrides live outside the brand JSON, so Brand Studio does not export them.
+`src/brands/<id>/overrides.css` is loaded by `src/brands/overrides.ts`, which `src/main.tsx` imports last, after the tokens and the components, so anything in it wins. It is the escape hatch for the worst case, such as a gradient button or capital-letter navigation. Every rule is scoped with `[data-brand='<id>']`, so other brands are never affected. Brand 4 (AmberBet) shows the pattern. Overrides are not part of the exported brand, so Brand Studio does not export them.
 
 ## Project structure
 
@@ -126,8 +141,8 @@ To change which three brands Brand Studio offers as defaults, edit `DEFAULT_BRAN
 src/
   library/      the All brands page (search, sort, mini previews)
   brands/       brand types, brand loader, font list and font imports
-    data/       one JSON file per brand, named after its id (1.json, 2.json, ...)
-    overrides/  per-brand CSS that loads last (index.css, 4.css)
+    <id>/       one folder per brand: brand.json, menu.json, logo.svg, optional overrides.css
+    overrides.ts  loads every overrides.css, imported last in main.tsx
   components/   Button, Card, Input, OddsTile, GameTile, GameRow, GameArt,
                 Header, Footer, Logo, JackpotBanner, JoinDialog, components.css
   data/         games.json (fictional games for the lobby)
@@ -142,7 +157,7 @@ src/
 
 - **CSS variables over CSS-in-JS**: theme switches are a style change, with no runtime library and no re-render of the tree.
 - **Five colour pairs, not single colours**: every background is paired with its text colour, so contrast is checked per pair and a component can never end up with text on the wrong background.
-- **Validate on the way in**: imported JSON and localStorage data go through `parseBrand`, which returns a readable error instead of throwing.
+- **Validate on the way in**: imported JSON and localStorage data go through `parseBrand` and `parseMenu`, and logos through `parseLogoSvg`, which return a readable error instead of throwing.
 - **Native elements first**: the join dialog uses `<dialog>`, and the odds tiles are real buttons with `aria-pressed`.
 - **Generated game art**: covers are SVG drawn in code, so the repo needs no image licences.
 
@@ -150,13 +165,14 @@ src/
 
 - Visible focus styles, keyboard-operable controls and labelled form fields.
 - Odds changes are announced to screen readers, not shown by colour alone.
+- Logos are inlined with a text alternative (`role="img"` and the brand name); the decorative inner SVG is ignored by screen readers.
 - Contrast is checked per colour pair against WCAG AA (4.5:1) and AAA (7:1).
 - The jackpot counter stands still when reduced motion is requested.
 
 ## Known limitations
 
 - No automated tests yet.
-- Logo and menu items are fixed. Studio changes the look and layout variants, not the content.
+- Studio edits the menu but not the logo, which is a file in the brand folder. Footer links are fixed.
 - Game art is simple placeholder illustration.
 - Brands cannot yet be loaded from a URL or file outside the Studio.
 

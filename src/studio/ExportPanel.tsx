@@ -1,24 +1,43 @@
 import { useRef, useState } from 'react'
 import type { ChangeEvent } from 'react'
-import type { Brand } from '../brands/types.ts'
-import { brandToCss, brandToJson, downloadText, exportFileName } from '../utils/exportBrand.ts'
+import type { Brand, BrandConfig } from '../brands/types.ts'
+import {
+  brandToCss,
+  brandToJson,
+  downloadText,
+  exportFileName,
+  menuToJson,
+} from '../utils/exportBrand.ts'
 import { parseBrand } from '../utils/validateBrand.ts'
+import { parseMenu } from '../utils/validateMenu.ts'
 
 interface ExportPanelProps {
   brand: Brand
-  onImport: (brand: Brand) => void
+  onImportBrand: (config: BrandConfig) => void
+  onImportMenu: (menu: readonly string[]) => void
   onReset: () => void
 }
 
 type Message = { kind: 'ok' | 'error'; text: string }
 
-export function ExportPanel({ brand, onImport, onReset }: ExportPanelProps) {
+export function ExportPanel({ brand, onImportBrand, onImportMenu, onReset }: ExportPanelProps) {
   const fileInput = useRef<HTMLInputElement>(null)
   const [message, setMessage] = useState<Message | null>(null)
 
   const exportJson = () => {
     const fileName = exportFileName(brand, 'json')
     downloadText(fileName, brandToJson(brand), 'application/json')
+    setMessage({ kind: 'ok', text: `Exported ${fileName}` })
+  }
+
+  const exportMenu = () => {
+    const result = parseMenu({ items: brand.menu })
+    if (!result.ok) {
+      setMessage({ kind: 'error', text: result.error })
+      return
+    }
+    const fileName = exportFileName(brand, 'menu')
+    downloadText(fileName, menuToJson(result.menu), 'application/json')
     setMessage({ kind: 'ok', text: `Exported ${fileName}` })
   }
 
@@ -33,9 +52,21 @@ export function ExportPanel({ brand, onImport, onReset }: ExportPanelProps) {
     event.target.value = ''
     if (!file) return
     try {
-      const result = parseBrand(JSON.parse(await file.text()))
+      const data: unknown = JSON.parse(await file.text())
+      // A menu.json has an "items" list, a brand.json does not.
+      if (typeof data === 'object' && data !== null && 'items' in data) {
+        const menu = parseMenu(data)
+        if (menu.ok) {
+          onImportMenu(menu.menu)
+          setMessage({ kind: 'ok', text: `Imported a menu with ${menu.menu.length} items` })
+        } else {
+          setMessage({ kind: 'error', text: menu.error })
+        }
+        return
+      }
+      const result = parseBrand(data)
       if (result.ok) {
-        onImport(result.brand)
+        onImportBrand(result.brand)
         setMessage({ kind: 'ok', text: `Imported "${result.brand.name}"` })
       } else {
         setMessage({ kind: 'error', text: result.error })
@@ -49,7 +80,10 @@ export function ExportPanel({ brand, onImport, onReset }: ExportPanelProps) {
     <div className="studio-export">
       <div className="studio-export__buttons">
         <button type="button" className="studio-button studio-button--primary" onClick={exportJson}>
-          Export JSON
+          Export brand
+        </button>
+        <button type="button" className="studio-button studio-button--primary" onClick={exportMenu}>
+          Export menu
         </button>
         <button type="button" className="studio-button studio-button--primary" onClick={exportCss}>
           Export CSS
@@ -67,7 +101,7 @@ export function ExportPanel({ brand, onImport, onReset }: ExportPanelProps) {
         accept="application/json,.json"
         className="studio-hidden"
         tabIndex={-1}
-        aria-label="Import brand JSON file"
+        aria-label="Import a brand or menu JSON file"
         onChange={handleFile}
       />
       <p

@@ -6,6 +6,7 @@ import { StyleGuidePage } from '../pages/StyleGuidePage.tsx'
 import { ColorPairControl } from './ColorPairControl.tsx'
 import { ExportPanel } from './ExportPanel.tsx'
 import { FontControl } from './FontControl.tsx'
+import { MenuControl } from './MenuControl.tsx'
 import { PresetPicker } from './PresetPicker.tsx'
 import { RadiusControl } from './RadiusControl.tsx'
 import { VariantControl } from './VariantControl.tsx'
@@ -151,14 +152,24 @@ export function StudioPage({ onBrowseBrands }: { onBrowseBrands: () => void }) {
               value={brand.footerVariant}
               onChange={studio.setFooterVariant}
             />
+          </section>
+
+          <section className="studio-section" aria-labelledby="studio-content">
+            <h2 id="studio-content">Content</h2>
+            <MenuControl items={brand.menu} onChange={studio.setMenu} />
             <p className="studio-hint">
-              Logo and menu content come from the brand config, so Studio changes the look and the
-              layout variant but not the content.
+              The logo is a designed file, <code>logo.svg</code> in the brand folder, so Studio does
+              not edit it. Changing the brand keeps the logo it was opened with.
             </p>
           </section>
         </div>
 
-        <ExportPanel brand={brand} onImport={studio.importBrand} onReset={studio.reset} />
+        <ExportPanel
+          brand={brand}
+          onImportBrand={studio.importBrand}
+          onImportMenu={studio.setMenu}
+          onReset={studio.reset}
+        />
       </aside>
 
       <main className="studio-stage">

@@ -9,6 +9,7 @@ export interface FooterGroup {
 
 interface FooterProps {
   brandName: string
+  logoSvg: string | null
   variant: FooterVariant
   groups: readonly FooterGroup[]
 }
@@ -24,13 +25,13 @@ const LEGAL = 'Demo project with a fictional brand. No real betting or payments.
  * - columns: brand blurb plus link groups, with a legal strip
  * - minimal: one row with logo, links and legal text
  */
-export function Footer({ brandName, variant, groups }: FooterProps) {
+export function Footer({ brandName, logoSvg, variant, groups }: FooterProps) {
   if (variant === 'minimal') {
     const allLinks = groups.flatMap((group) => group.links)
     return (
       <footer className="wl-footer wl-footer--minimal">
         <div className="wl-footer__row">
-          <Logo name={brandName} />
+          <Logo name={brandName} svg={logoSvg} />
           <ul className="wl-footer__inline-links">
             {allLinks.map((link) => (
               <li key={link}>
@@ -50,7 +51,7 @@ export function Footer({ brandName, variant, groups }: FooterProps) {
     <footer className="wl-footer wl-footer--columns">
       <div className="wl-footer__grid">
         <div className="wl-footer__about">
-          <Logo name={brandName} />
+          <Logo name={brandName} svg={logoSvg} />
           <p>One component library, many brands.</p>
         </div>
         {groups.map((group) => (

@@ -25,3 +25,5 @@ dist-ssr
 
 # Claude
 .claude/
+_to_delete/CLAUDE.outer-old.md
+_to_delete/package-lock.outer-stray.json

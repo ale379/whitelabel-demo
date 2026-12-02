@@ -1,4 +1,4 @@
-/* Brand 4: AmberBet. Only things the tokens cannot do. */
+/* Brand 4: AmberBet. Only things the tokens cannot do. Loaded automatically (see src/brands/overrides.ts). */
 
 /* Gold gradient on the main button, with a stronger hover. */
 [data-brand='4'] .wl-button--primary:not(:disabled) {

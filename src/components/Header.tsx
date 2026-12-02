@@ -6,6 +6,7 @@ import { Logo } from './Logo.tsx'
 
 interface HeaderProps {
   brandName: string
+  logoSvg: string | null
   variant: HeaderVariant
   navItems: readonly string[]
 }
@@ -20,7 +21,7 @@ function preventJump(event: MouseEvent) {
  * - compact: centred logo, navigation on a second row (surface colours)
  * Below ~720px of container width both collapse into a menu button.
  */
-export function Header({ brandName, variant, navItems }: HeaderProps) {
+export function Header({ brandName, logoSvg, variant, navItems }: HeaderProps) {
   const [open, setOpen] = useState(false)
   const menuId = useId()
 
@@ -32,7 +33,7 @@ export function Header({ brandName, variant, navItems }: HeaderProps) {
     >
       <ul>
         {navItems.map((item, index) => (
-          <li key={item}>
+          <li key={`${index}-${item}`}>
             <a href="#" onClick={preventJump} aria-current={index === 0 ? 'page' : undefined}>
               {item}
             </a>
@@ -70,7 +71,7 @@ export function Header({ brandName, variant, navItems }: HeaderProps) {
       <header className="wl-header wl-header--compact">
         <div className="wl-header__top">
           {menuButton}
-          <Logo name={brandName} />
+          <Logo name={brandName} svg={logoSvg} />
           {actions}
         </div>
         {nav}
@@ -81,7 +82,7 @@ export function Header({ brandName, variant, navItems }: HeaderProps) {
   return (
     <header className="wl-header wl-header--classic">
       <div className="wl-header__top">
-        <Logo name={brandName} />
+        <Logo name={brandName} svg={logoSvg} />
         {nav}
         {actions}
         {menuButton}

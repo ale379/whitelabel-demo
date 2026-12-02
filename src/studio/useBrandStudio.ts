@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { DEFAULT_BRANDS, findBrand } from '../brands/presets.ts'
 import type {
   Brand,
+  BrandConfig,
   ColorToken,
   FontId,
   FooterVariant,
@@ -56,7 +57,11 @@ export function useBrandStudio() {
 
   const reset = () => applyPreset(basePresetId)
 
-  const importBrand = (imported: Brand) => setBrand(imported)
+  // brand.json holds tokens only, so an imported file keeps the current menu and logo.
+  const importBrand = (imported: BrandConfig) =>
+    setBrand((current) => ({ ...imported, menu: current.menu, logoSvg: current.logoSvg }))
+
+  const setMenu = (menu: readonly string[]) => setBrand((current) => ({ ...current, menu }))
 
   return {
     brand,
@@ -72,5 +77,6 @@ export function useBrandStudio() {
     applyPreset,
     reset,
     importBrand,
+    setMenu,
   }
 }

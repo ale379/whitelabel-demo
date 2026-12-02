@@ -217,6 +217,18 @@
   height: 28px;
 }
 
+/* A designed logo keeps its own colours. Only its size is set here. */
+.wl-logo--custom {
+  line-height: 0;
+}
+
+.wl-logo--custom > svg {
+  display: block;
+  width: auto;
+  max-width: 200px;
+  height: 32px;
+}
+
 /* ---------- Header ---------- */
 
 .wl-header--classic {

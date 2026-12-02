@@ -6,10 +6,10 @@ import {
   MAX_RADIUS,
   RADIUS_GROUPS,
 } from '../brands/types.ts'
-import type { Brand, Colors, FontId, FooterVariant, HeaderVariant, Radius } from '../brands/types.ts'
+import type { Brand, BrandConfig, Colors, FontId, FooterVariant, HeaderVariant, Radius } from '../brands/types.ts'
 import { normalizeHex } from './contrast.ts'
 
-export type ParseResult = { ok: true; brand: Brand } | { ok: false; error: string }
+export type ParseResult = { ok: true; brand: BrandConfig } | { ok: false; error: string }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -27,7 +27,7 @@ function oneOf<T extends string>(options: readonly T[], value: unknown): T | nul
     : null
 }
 
-/** Validates unknown data (imported JSON, localStorage) and returns a clean Brand or a readable error. */
+/** Validates the content of a brand.json (imported file, localStorage) and returns clean tokens or a readable error. */
 export function parseBrand(input: unknown): ParseResult {
   if (!isRecord(input)) return { ok: false, error: 'The file is not a brand object.' }
 
@@ -78,5 +78,18 @@ export function parseBrand(input: unknown): ParseResult {
       headerVariant,
       footerVariant,
     },
+  }
+}
+
+/** The part of a brand that lives in brand.json: tokens only, without menu and logo. */
+export function brandToConfig(brand: Brand): BrandConfig {
+  return {
+    id: brand.id,
+    name: brand.name,
+    colors: brand.colors,
+    fontId: brand.fontId,
+    radius: brand.radius,
+    headerVariant: brand.headerVariant,
+    footerVariant: brand.footerVariant,
   }
 }

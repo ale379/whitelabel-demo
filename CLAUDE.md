@@ -1,144 +1,134 @@
-# Project context: multi-brand theming demo
+CLAUDE.md
 
-## What this is
-A small public portfolio repo that shows how one component library can serve several brands through design tokens and brand configuration. It is a frontend-engineering demo for iGaming-style products (sportsbook and casino UI), built entirely with invented brands and mock data.
+Context for Claude Code when working in this repo. Keep it short and true: update it when behaviour changes.
 
-It includes **Brand Studio**, a small theme editor where you build a brand live: colours, font, border radius, and the header and footer variant.
+What this is
 
-Audience: recruiters and engineering managers who open the repo for a few minutes. It must be easy to run, easy to read and visibly well engineered.
+A public portfolio repo (GitHub: whitelabel-demo) showing how one React component library serves many brands through design tokens. It targets iGaming-style UI (casino lobby, odds tiles) but uses only invented brands, games and mock data. Audience: recruiters and engineering managers who spend a few minutes here. It must be easy to run, easy to read and visibly well engineered.
 
-## Hard rules
-- No code, assets, naming, copy or data from any employer or past client (BetStudios, WA Technology, NIU, E-play24, etc.).
-- All brands are fictional. Do not use real operator names, logos or trademarks. Check that invented names do not match a real brand.
-- No real odds feeds, no real money flows, no real user data. Mock data lives in local JSON.
-- No gambling promotion in the copy. The demo is about UI architecture.
-- Ask before adding a new dependency.
+Two screens:
 
-## Stack
-- Vite, React, TypeScript (strict mode)
-- Styling: plain CSS with CSS custom properties (design tokens). No CSS-in-JS.
-- Fonts: self-hosted (for example `@fontsource` packages), with no runtime requests to Google Fonts. Ask before adding the packages.
-- Tests: Vitest and Testing Library
-- Quality: ESLint, Prettier, `tsc --noEmit`
-- CI: GitHub Actions (lint, type-check, test on every push)
-- Deploy: GitHub Pages, Vercel or Netlify (live demo link in the README). On GitHub Pages set `base` in the Vite config.
-- Node 22+
+Brand Studio: a theme editor. Pick or edit a brand, see it live in a lobby or a component style guide at 360, 768 or full width, check contrast, then export.
+All brands: a library page that lists every brand with a mini preview, search and sorting.
+Hard rules
+No code, assets, naming, copy or data from any employer or past client.
+All brands are fictional. Do not use real operator names, logos or trademarks, and check that invented names do not match a real brand.
+Game covers are SVG drawn in code. Do not add real game artwork or images with unclear licences.
+No real odds, money flows, accounts or user data. Mock data lives in local JSON.
+No gambling promotion in the copy. The demo is about UI architecture.
+Ask before adding a dependency.
+Commands
+bash
+npm install
+npm run dev       # Vite dev server
+npm run build     # tsc -b, then vite build
+npm run lint      # ESLint
+npm run preview   # serve the production build
 
-## Architecture decisions
-1. **Tokens first.** Every colour, font, spacing step and radius comes from a CSS variable. Components never hard-code visual values.
-2. **One theme attribute.** The active brand is set with `data-brand="<id>"` on the root element. Each preset brand is one token file that overrides the base tokens.
-3. **Brand config for non-visual differences.** Content and structure (menu items, footer links, logo, header variant, footer variant) come from a typed `BrandConfig` object, not from `if (brand === ...)` inside components.
-4. **Variants, not forks.** Header and Footer each have two variants (see below), chosen through `BrandConfig`. They share the same props and the same tokens.
-5. **Radius per component group.** Use separate tokens for the main components (`--radius-button`, `--radius-card`, `--radius-input`, `--radius-tile`), so a brand can mix sharp and rounded elements.
-6. **Studio edits a brand object.** Brand Studio edits one `CustomBrand` object (tokens plus config). The theme provider applies it to the root element as inline CSS variables and config. The same object can be exported and imported as JSON.
-7. **Adding a preset brand takes three steps:** add a token file, add a config entry, register the brand id. Document this in the README.
-8. **Components stay presentational.** Data comes in through props. The mock data layer is separate.
+Node 20.19+ or 22.12+. There are no tests and no CI yet.
 
-## Colour token model
-Colours are organised as background and text pairs. Every background token has a matching text token, so contrast can be checked per pair.
+Stack
 
-| Background token | Text token | Used for |
-| --- | --- | --- |
-| `--color-background` | `--color-text` | The page and normal body text |
-| `--color-surface` | `--color-surface-text` | Raised elements on top of the page: cards, odds tiles, menus, dropdowns, panels |
-| `--color-primary-background` | `--color-primary-text` | Main buttons, active states, main header |
-| `--color-secondary-background` | `--color-secondary-text` | Secondary buttons, footer, highlights |
-| `--color-accent-background` | `--color-accent-text` | Badges, promotions, elements that need attention |
+Vite, React 19 with the React Compiler lint rules, TypeScript (strict, erasableSyntaxOnly, verbatimModuleSyntax), plain CSS with custom properties, @fontsource fonts (self-hosted, no Google Fonts requests), ESLint 10. No UI framework and no CSS-in-JS.
+
+Code conventions:
+
+Import with explicit file extensions (./Button.tsx, ../utils/contrast.ts).
+Component files export components only. Put helpers and constants in separate .ts files (the react-refresh rule enforces this).
+Do not call setState synchronously inside an effect.
+Components are presentational. Data and brand values arrive through props or CSS variables.
+Brand model
+
+A brand is a folder, src/brands/<id>/, with brand.json (tokens), menu.json, logo.svg and an optional overrides.css. brand.json looks like this:
+
+json
+{
+  "id": 3,
+  "name": "GreenBet",
+  "colors": { "background": "#06050a", "text": "#fcfdfc", "surface": "#14141a", "surfaceText": "#f7f7f7",
+              "primaryBackground": "#14141a", "primaryText": "#ffffff",
+              "secondaryBackground": "#14141a", "secondaryText": "#ffffff",
+              "accentBackground": "#5fcd30", "accentText": "#0f2a1a" },
+  "fontId": "barlow-condensed",
+  "radius": { "button": 0, "card": 0, "input": 2, "tile": 0 },
+  "headerVariant": "classic",
+  "footerVariant": "minimal"
+}
+id: a whole number in increasing order (1, 2, 3, ...). The folder name must match (src/brands/3/). 0 means not assigned, and old text ids import as 0.
+menu.json: { "items": ["Home", ...] }, 1 to 8 labels of 1 to 20 characters, checked by parseMenu (src/utils/validateMenu.ts).
+logo.svg: the designer's file with its own colours. It is loaded as text (?raw), checked by parseLogoSvg (src/utils/validateLogo.ts: one <svg> with a viewBox, no scripts, <style>, external links or embedded images) and rendered inline by Logo with dangerouslySetInnerHTML. Ids inside it are prefixed per brand. Do not require colour variables in logos. Demo logos sit on a small plate so they read on any header or footer colour.
+Discovery: src/brands/presets.ts loads every folder with import.meta.glob, validates the three files (parseBrand in src/utils/validateBrand.ts, parseMenu, parseLogoSvg) and fails at startup on a missing file, an invalid file or a folder name that does not match the id.
+Types: BrandConfig is the content of brand.json. Brand adds menu and logoSvg, and is what components and Studio use. brandToConfig() strips it back for export.
+Defaults vs library: Brand Studio offers three default brands (DEFAULT_BRAND_IDS in presets.ts, currently 1, 2, 3). The All brands page lists all of them.
+Fonts: inter, nunito, merriweather, barlow-condensed, space-grotesk (weights 400 and 700). Lists live in src/brands/fonts.ts and fontsources.ts.
+Variants: header classic or compact, footer columns or minimal. Both share props and tokens.
+
+Current brands: 1 SolisBet (light, purple and orange, 32 px corners), 2 NocturneBet (dark navy, pink and white, 16 px), 3 GreenBet (dark with green accent, sharp corners), 4 AmberBet (dark brown and gold, serif, 8 px, uses an override file).
+
+Adding a brand
+Copy the last folder in src/brands/, name it with the next number, and edit brand.json, menu.json and logo.svg. Or build it in Brand Studio, set the Brand ID, and export the brand and the menu into that folder as brand.json and menu.json.
+That is all. It appears on the All brands page automatically.
+Only if tokens cannot express a detail, add overrides.css to the folder. It is loaded automatically.
+Tokens
+
+brandToStyle() (src/theme/cssVars.ts) maps a brand to CSS variables on a .wl-root container that also carries data-brand="<id>". The Studio panel sits outside it, so only the preview is themed.
+
+Background	Text	Used for
+--color-background	--color-text	Page and body text
+--color-surface	--color-surface-text	Cards, odds tiles, jackpot strip, dialog
+--color-primary-background	--color-primary-text	Main buttons, header
+--color-secondary-background	--color-secondary-text	Secondary buttons, footer, highlights
+--color-accent-background	--color-accent-text	Badges, promotions, the one action that matters
+
+Also --font-family and --radius-button | card | input | tile. Brand-independent tokens (spacing, type scale, shadow) are in src/tokens/base.css.
 
 Rules:
-- Components use only these tokens for colour. Never put a colour value in a component.
-- Surface must be visibly different from the page background (a little lighter or darker) so raised elements read as layers.
-- The contrast checker tests every pair (background and text) and warns below WCAG AA (4.5:1 for normal text).
-- Optional later extra: semantic state colours for odds up, odds down and errors. Not part of the first version.
 
-## Preset brands (three fictional examples, rename freely)
-| Id | Mood | Notes |
-| --- | --- | --- |
-| `solisbet` | Light theme: purple and orange, very rounded corners (32 px radius) | Default brand and base tokens |
-| `nocturnebet` | Dark theme: dark navy blue, hot pink and white, rounded corners (16 px radius) | Tests dark surfaces and contrast. Check AA for pink on navy and for white text on pink |
-| `greenbet` | Dark page with a bright green accent, sharp corners (0–2 px radius) | Tests an angular look with a dark theme and one strong accent colour |
+Components use only these variables for colour, font and radius. Never hard-code them (the decorative game art is the one exception).
+Layout adapts with container queries on .wl-root, so the 360 px preview frame behaves like a narrow screen.
+Surface should be visibly different from the page background.
+Contrast is checked per pair (WCAG AA 4.5:1, AAA 7:1). The Studio warns but never blocks export.
+Override stylesheet
 
-The look of each preset is described by its mood only. Do not copy any real operator's palette, logo, typography or layout.
+src/brands/<id>/overrides.css is loaded by src/brands/overrides.ts, which src/main.tsx imports last, so it wins over tokens and components. It is the escape hatch for the worst case (a gradient button, capital-letter navigation).
 
-Each preset has its own palette, font, radius scale, header and footer variant, and a simple SVG logo.
-
-## Components in scope
-- `Button` (variants, sizes, disabled and loading states)
-- `Card`
-- `OddsTile` (selected, locked and changed-odds states)
-- `Header` with two variants and a responsive mobile menu
-  - Variant A: classic, logo on the left and navigation in a single row
-  - Variant B: compact, logo centred or stacked with navigation on a second row (or a menu-first layout on mobile)
-- `Footer` with two variants, both driven by `BrandConfig`
-  - Variant A: multi-column link groups with a legal strip
-  - Variant B: minimal, one row of links, logo and legal text
-- Preset brand switcher
-- **Brand Studio** (theme editor, see below)
-- A demo page that shows all components with the active brand
-
-## Brand Studio (theme editor)
-A panel next to the live preview. No login, no server and no database. In the README call it "Brand Studio" or "theme editor", not a backoffice.
-
-**Controls**
-- **Colours:** 10 pickers (5 colour pairs), one per token in the colour token model (page background and text, surface and surface text, primary, secondary and accent pairs). Show the contrast result next to each pair.
-- **Font:** a choice of 3–5 fonts, for example one neutral sans, one rounded, one serif, one condensed and one monospace. All self-hosted. Heading and body can use the same font in the first version.
-- **Border radius:** a control for each main component group (button, card, input, odds tile), for example a slider or 4–5 presets from sharp to pill.
-- **Layout:** a choice between the two header variants and the two footer variants.
-- **Presets:** start from `solisbet`, `nocturnebet` or `greenbet`, then adjust.
-
-**Behaviour**
-- Live preview: every change updates the demo page immediately.
-- Contrast checker: show WCAG AA pass or fail for text on background and for button text on primary. Warn, but never block.
-- Persistence: save the current brand in localStorage, with a reset button.
-- Export and import: download the brand as `brand.json`, and as a ready-to-paste CSS token file. Import validates the JSON.
-
-**Out of scope for the Studio:** custom font upload, logo upload, menu or content editing, auto-generated palettes (a possible later extra), multiple users, any backend.
-
-## Out of scope for the whole project
-Real betting logic, authentication, payments, and routing beyond one page.
-
-## Suggested structure
-```
+Scope every selector with [data-brand='<id>'].
+If a rule is really a colour, font or radius, put it in brand.json instead.
+Overrides are not exported by Brand Studio.
+Brand Studio
+State lives in src/studio/useBrandStudio.ts: one Brand object, saved to localStorage on every change (src/utils/storage.ts, wrapped in try/catch).
+Controls: preset picker (3 defaults and a link to the library), name, brand ID, colour pairs with contrast badges, font, radius (quick presets and four sliders), header and footer variants, and the menu (MenuControl: rename, reorder, add, remove).
+The logo is not editable. It travels with the brand in state and in localStorage, and is validated again when loaded.
+Export: brand-<id>.json (tokens only, the content of brand.json), menu-<id>.json (the content of menu.json) and brand-<id>.tokens.css ([data-brand='<id>'] { ... }). Import accepts a brand or a menu file (a menu has an items list). Reset is in the same bar.
+Preview pages: Lobby (src/pages/DemoPage.tsx) and Components (src/pages/StyleGuidePage.tsx), both built from the same components.
+Opening a brand from the All brands page saves it to localStorage and switches to Studio, which loads the saved brand on mount. This replaces unexported edits, and the page says so.
+Structure
 src/
-  tokens/          base.css and one file per preset brand
-  brands/          BrandConfig and CustomBrand types, preset configs
-  components/      one folder per component (tsx, css, test), header and footer with variants
-  studio/          Brand Studio panel, controls, contrast checker, import/export
-  data/            mock JSON
-  theme/           ThemeProvider and useBrand hook
-  pages/           demo page
-docs/              screenshots
-```
+  brands/       types, loader (presets.ts), fonts
+    <id>/       one folder per brand: brand.json, menu.json, logo.svg, optional overrides.css
+    overrides.ts  loads every overrides.css, imported last in main.tsx
+  components/   Button, Card, Input, OddsTile, GameTile, GameRow, GameArt (+ artIds.ts),
+                Header, Footer, Logo, JackpotBanner, JoinDialog, components.css
+  data/         games.json (fictional games). events.json is unused and can be deleted.
+  library/      All brands page
+  pages/        DemoPage (lobby), StyleGuidePage
+  studio/       Brand Studio
+  theme/        brand to CSS variables
+  tokens/       brand-independent tokens
+  utils/        contrast, validateBrand, validateMenu, validateLogo, exportBrand, storage
+docs/screenshots/   images used by the README
+Accessibility
 
-## Definition of done
-- All components work with all three presets and with custom brands, at mobile (360 px), tablet and desktop widths.
-- Both header variants and both footer variants work at every width.
-- Keyboard navigation works for the menu, the preset switcher and all Studio controls. Focus is visible. Contrast meets WCAG AA in every preset.
-- Tests cover the theme provider, at least three components, the contrast checker and the JSON import validation.
-- `npm run lint`, `npm run typecheck` and `npm test` pass locally and in CI.
-- Live demo is deployed and linked in the README.
-- README includes: screenshot or GIF (ideally the Studio in action), demo link, why it was built, how to run it, how to add a preset brand in three steps, what Brand Studio can and cannot change, and a short "design decisions" section.
+Visible focus styles, labelled fields, keyboard-operable controls, aria-pressed on odds tiles, odds changes announced as text, native <dialog> for the join form, and a jackpot counter that stops when reduced motion is requested.
 
-## Working agreements for Claude
-- Work in small steps and keep commits focused, with clear messages.
-- Explain structural decisions briefly before large changes.
-- Prefer simple, readable code over clever abstractions.
-- Write tests together with the component they cover.
-- Do not touch files outside this repo.
-- When unsure about scope, ask rather than expanding the project.
-
-## Plan
-**Day 1: setup and tokens.** Repo, strict TypeScript, ESLint and Prettier, base tokens (including per-component radius tokens), three preset token files, ThemeProvider and preset switcher.
-**Day 2: components.** Button, Card, OddsTile, both Header variants with mobile menu, both Footer variants, mock data, responsive checks.
-**Day 3: Brand Studio.** Colour, font, radius and layout controls, live preview, contrast checker, localStorage, JSON and CSS export and import.
-**Day 4: quality and publishing.** Tests, accessibility pass, CI workflow, deployment, README with screenshots or a GIF.
-
-
-## Brand ids and overrides (added later)
-
-- **Brand id:** a whole number in increasing order (1 solisbet, 2 nocturnebet, 3 greenbet, 4 amberbet). The id is also the `data-brand` value and names the exported files (`brand-<id>.json`). 0 means not assigned.
-- **Brand files:** presets are JSON files in `src/brands/data/<id>.json`, validated with `parseBrand` in `presets.ts`.
-- **Override stylesheet:** `src/brands/overrides/index.css` is imported last in `src/main.tsx`. One file per brand (`<id>.css`), every selector scoped with `[data-brand='<id>']`. Use it only for what tokens cannot express. Do not move colours, fonts or radius there.
-- **Preview pages:** Brand Studio shows a Lobby page and a Components (style guide) page that use the same components.
-- **Defaults vs library:** Brand Studio offers only three default brands (`DEFAULT_BRAND_IDS` in `src/brands/presets.ts`, currently 1, 2 and 3). All brands live in `src/brands/data/<id>.json`, are discovered with `import.meta.glob`, and are listed on the All brands page (`src/library/`). A new brand needs only a new JSON file named after its id.
-- **Opening a brand:** the library saves it to localStorage, then switches to Studio, which loads the saved brand on mount. This replaces unexported edits, and the page says so.
+Working agreements
+Say what you are about to do, then do it. Keep replies short and plain.
+Verify before saying it is done: npx tsc -b, npx eslint ., npm run build, and look at the result in a browser.
+Update this file and the README when behaviour changes. Retake README screenshots (docs/screenshots/) when the look changes.
+Never commit secrets, .env files or .claude/ (it is in .gitignore).
+Not done yet
+Tests (Vitest and Testing Library) and a GitHub Actions workflow for lint, type-check and test.
+A live deploy (GitHub Pages, Vercel or Netlify) and a link in the README.
+A demo page that loads an exported brand JSON from a file or URL, without the Studio panel.
+Logo is not editable in Studio (it is a file). Footer links are fixed.
+Prettier is not set up.

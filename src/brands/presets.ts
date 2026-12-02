@@ -1,25 +1,58 @@
+import { parseLogoSvg } from '../utils/validateLogo.ts'
 import { parseBrand } from '../utils/validateBrand.ts'
+import { parseMenu } from '../utils/validateMenu.ts'
 import type { Brand } from './types.ts'
 
 /**
- * Every brand is a JSON file in ./data named after its id (1.json, 2.json, ...).
- * They are discovered automatically: to add a brand, drop a new file in that folder.
- * No other code change is needed. All names, colours and logos are invented.
+ * Every brand is a folder named after its id (src/brands/1, src/brands/2, ...) with three files:
+ *   brand.json  design tokens, header and footer variants
+ *   menu.json   main navigation: { "items": ["Home", ...] }
+ *   logo.svg    the logo, drawn by the designer with its own colours
+ * An optional overrides.css is loaded separately (see overrides.ts).
+ * Folders are discovered automatically: to add a brand, add a folder. All names, colours and
+ * logos are invented.
  */
-const modules = import.meta.glob<unknown>('./data/*.json', { eager: true, import: 'default' })
+const configs = import.meta.glob<unknown>('./*/brand.json', { eager: true, import: 'default' })
+const menus = import.meta.glob<unknown>('./*/menu.json', { eager: true, import: 'default' })
+const logos = import.meta.glob<string>('./*/logo.svg', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+})
+
+function folderOf(path: string): string {
+  return path.split('/')[1]
+}
 
 function loadAll(): readonly Brand[] {
-  const brands = Object.entries(modules).map(([path, source]) => {
-    const result = parseBrand(source)
-    if (!result.ok) throw new Error(`Invalid brand file ${path}: ${result.error}`)
-    const fileName = path.split('/').pop()
-    if (result.brand.id === 0 || fileName !== `${result.brand.id}.json`) {
-      throw new Error(`Brand file ${path} must be named after its id, for example ${result.brand.id || 5}.json.`)
+  const folders = new Set(
+    [...Object.keys(configs), ...Object.keys(menus), ...Object.keys(logos)].map(folderOf),
+  )
+
+  const brands = [...folders].map((folder) => {
+    const where = `src/brands/${folder}`
+    const config = configs[`./${folder}/brand.json`]
+    const menu = menus[`./${folder}/menu.json`]
+    const logo = logos[`./${folder}/logo.svg`]
+    if (config === undefined || menu === undefined || logo === undefined) {
+      throw new Error(`${where} must contain brand.json, menu.json and logo.svg.`)
     }
-    return result.brand
+
+    const parsedConfig = parseBrand(config)
+    if (!parsedConfig.ok) throw new Error(`Invalid ${where}/brand.json: ${parsedConfig.error}`)
+    if (parsedConfig.brand.id === 0 || String(parsedConfig.brand.id) !== folder) {
+      throw new Error(`${where}/brand.json has id ${parsedConfig.brand.id}, so the folder must be named ${parsedConfig.brand.id || 'after its id'}.`)
+    }
+
+    const parsedMenu = parseMenu(menu)
+    if (!parsedMenu.ok) throw new Error(`Invalid ${where}/menu.json: ${parsedMenu.error}`)
+
+    const parsedLogo = parseLogoSvg(logo, `logo${folder}-`)
+    if (!parsedLogo.ok) throw new Error(`Invalid ${where}/logo.svg: ${parsedLogo.error}`)
+
+    return { ...parsedConfig.brand, menu: parsedMenu.menu, logoSvg: parsedLogo.svg }
   })
-  const ids = new Set(brands.map((brand) => brand.id))
-  if (ids.size !== brands.length) throw new Error('Two brand files share the same id.')
+
   return brands.sort((a, b) => a.id - b.id)
 }
 
