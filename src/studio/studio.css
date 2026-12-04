@@ -364,29 +364,6 @@
   white-space: nowrap;
 }
 
-.studio-menu {
-  display: grid;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.studio-menu__row {
-  display: grid;
-  grid-template-columns: 1fr auto auto auto;
-  gap: 4px;
-}
-
-.studio-menu__row .studio-text {
-  min-width: 0;
-}
-
-.studio-menu__row .studio-button--small {
-  min-width: 32px;
-  padding: 0 6px;
-}
-
 .studio-button:disabled {
   opacity: 0.45;
   cursor: not-allowed;

@@ -23,12 +23,13 @@ npm install
 npm run dev       # Vite dev server
 npm run build     # tsc -b, then vite build
 npm run lint      # ESLint
+npm test           # Vitest (run once); npm run test:watch to watch
 npm run preview   # serve the production build
 ```
-Node 20.19+ or 22.12+. There are no tests and no CI yet.
+Node 20.19+ or 22.12+. Tests are Vitest unit tests next to the code (`*.test.ts`) and cover logic only (no DOM, no component tests). CI is `.github/workflows/ci.yml`: lint, test, build on push to main and on pull requests. `.github/workflows/pages.yml` deploys `dist/` to GitHub Pages on push to main (Pages source must be set to GitHub Actions in the repo settings). `vite.config.ts` takes `base` from `BASE_PATH` (the workflow sets `/whitelabel-demo/`). Menu asset paths must go through `assetUrl()`, and never hard-code a leading `/` for files in `public/`.
 
 ## Stack
-Vite, React 19 with the React Compiler lint rules, TypeScript (strict, `erasableSyntaxOnly`, `verbatimModuleSyntax`), plain CSS with custom properties, `@fontsource` fonts (self-hosted, no Google Fonts requests), ESLint 10. No UI framework and no CSS-in-JS.
+Vite, React 19 with the React Compiler lint rules, TypeScript (strict, `erasableSyntaxOnly`, `verbatimModuleSyntax`), plain CSS with custom properties, `@fontsource` fonts (self-hosted, no Google Fonts requests), Vitest, ESLint 10. No UI framework and no CSS-in-JS.
 
 Code conventions:
 - Import with explicit file extensions (`./Button.tsx`, `../utils/contrast.ts`).
@@ -123,7 +124,7 @@ src/
   menu-manager/ the Menus tab
   components/   Button, Card, Input, OddsTile, GameTile, GameRow, GameArt (+ artIds.ts),
                 Header, Footer, Logo, JackpotBanner, JoinDialog, components.css
-  data/         games.json (fictional games). events.json is unused and can be deleted.
+  data/         games.json (fictional games).
   library/      All brands page
   pages/        DemoPage (lobby), StyleGuidePage
   studio/       Brand Studio
@@ -138,13 +139,12 @@ Visible focus styles, labelled fields, keyboard-operable controls, `aria-pressed
 
 ## Working agreements
 - Say what you are about to do, then do it. Keep replies short and plain.
-- Verify before saying it is done: `npx tsc -b`, `npx eslint .`, `npm run build`, and look at the result in a browser.
+- Verify before saying it is done: `npx tsc -b`, `npx eslint .`, `npm test`, `npm run build`, and look at the result in a browser.
 - Update this file and the README when behaviour changes. Retake README screenshots (`docs/screenshots/`) when the look changes.
 - Never commit secrets, `.env` files or `.claude/` (it is in `.gitignore`).
 
 ## Not done yet
-- Tests (Vitest and Testing Library) and a GitHub Actions workflow for lint, type-check and test.
-- A live deploy (GitHub Pages, Vercel or Netlify) and a link in the README.
+- Component and browser tests (Testing Library, Playwright). Unit tests for logic exist.
 - A demo page that loads an exported brand JSON from a file or URL, without the Studio panel.
 - Logo is not editable in the app (it is a file). Menu icons and images are paths, not uploads. Submenus are one level deep, and submenu entries have no icon or image field in the editor.
 - Prettier is not set up.

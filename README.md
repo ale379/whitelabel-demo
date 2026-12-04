@@ -1,8 +1,10 @@
 # whitelabel-demo
 
+[![CI](https://github.com/ale379/whitelabel-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/ale379/whitelabel-demo/actions/workflows/ci.yml)
+
 One React component library, any brand. This is a multi-brand theming demo: design tokens drive colours, fonts, corner radius and layout variants, and **Brand Studio** lets you build a brand live, check WCAG contrast and export it as JSON or CSS.
 
-Source: [github.com/ale379/whitelabel-demo](https://github.com/ale379/whitelabel-demo).
+**Live demo:** [ale379.github.io/whitelabel-demo](https://ale379.github.io/whitelabel-demo/) · Source: [github.com/ale379/whitelabel-demo](https://github.com/ale379/whitelabel-demo)
 
 The demo brands, game names and artwork are all invented. There is no real betting logic, authentication or payments.
 
@@ -60,6 +62,7 @@ Other scripts:
 ```bash
 npm run build    # type-check and production build
 npm run lint     # ESLint
+npm test         # unit tests (Vitest)
 npm run preview  # serve the production build
 ```
 
@@ -173,6 +176,14 @@ src/
   utils/        contrast maths, brand validation, export, localStorage
 ```
 
+## Tests
+
+`npm test` runs Vitest on the logic, with no browser and no component rendering. It covers contrast maths, brand, menu and logo validation (including unsafe links and logos), the shared and brand menu merge (replace, hide, order, login visibility, blank-link items), menu editing helpers, export round trips, and a check that every folder in `src/brands/` loads and is readable. A GitHub Actions workflow runs lint, tests and the build on every push and pull request.
+
+## Deploy
+
+Every push to `main` publishes the site to GitHub Pages (`.github/workflows/pages.yml`: test, build, deploy). The workflow sets `BASE_PATH=/whitelabel-demo/` because Pages serves the site under the repo name, and `vite.config.ts` reads it. Menu icon and image paths go through `assetUrl()`, so they respect that base. For a different host or domain, set `BASE_PATH` (or leave it unset for the root) and run `npm run build`; the result is the static `dist/` folder.
+
 ## Design decisions
 
 - **CSS variables over CSS-in-JS**: theme switches are a style change, with no runtime library and no re-render of the tree.
@@ -192,7 +203,7 @@ src/
 
 ## Known limitations
 
-- No automated tests yet.
+- Tests cover the logic (validation, menu merge, ordering, export, contrast) but not the React components or the browser UI.
 - The logo is a file in the brand folder and is not edited in the app. Menu icons and images are set by path, with no upload.
 - Submenus go one level deep, and submenu entries have no icon or image field in the editor.
 - Game art is simple placeholder illustration.
@@ -200,7 +211,7 @@ src/
 
 ## Tech
 
-React 19, TypeScript (strict), Vite, ESLint, `@fontsource` fonts. No UI framework.
+React 19, TypeScript (strict), Vite, Vitest, ESLint, GitHub Actions, `@fontsource` fonts. No UI framework.
 
 ## License
 

@@ -21,6 +21,17 @@ function prefixIds(svg: string, prefix: string): string {
   }, svg)
 }
 
+/** True when the first <svg> is only closed by the last </svg> (nested svg elements are fine, siblings are not). */
+function isSingleRoot(svg: string): boolean {
+  let depth = 0
+  for (const match of svg.matchAll(/<(\/?)svg[\s>/]/gi)) {
+    depth += match[1] ? -1 : 1
+    if (depth === 0 && match.index + match[0].length < svg.lastIndexOf('</svg>') + 1) return false
+    if (depth < 0) return false
+  }
+  return depth === 0
+}
+
 /**
  * Checks the markup of a logo.svg before it is inlined. Logos come from the repo (never from
  * visitors), so this is a guard against mistakes, not an attack filter: it rejects what would
@@ -40,6 +51,7 @@ export function parseLogoSvg(source: unknown, idPrefix?: string): LogoResult {
   if (!/^<svg[\s>]/i.test(svg) || !/<\/svg>$/i.test(svg)) {
     return { ok: false, error: 'The logo must be a single <svg> element.' }
   }
+  if (!isSingleRoot(svg)) return { ok: false, error: 'The logo must be a single <svg> element.' }
   const openingTag = svg.slice(0, svg.indexOf('>') + 1)
   if (!/\sviewBox=/.test(openingTag)) {
     return { ok: false, error: 'The <svg> needs a viewBox so the logo can scale.' }
