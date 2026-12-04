@@ -11,18 +11,19 @@ The demo brands, game names and artwork are all invented. There is no real betti
 White-label products ship the same frontend to many brands. Each brand needs its own colours, typography and shape, and sometimes a different header or footer layout, without forking the code. This project shows one way to do that:
 
 - One set of components, no per-brand CSS.
-- A brand is a folder of plain files (tokens, menu, logo), validated at startup.
+- A brand is a folder of plain files (tokens, menus, logo), validated at startup.
 - Tokens are CSS custom properties, so switching brand needs no rebuild and no re-render of the component tree.
 
 ## Features
 
-- **Brand Studio**: ten colours in five pairs (page, surface, primary, secondary, accent), five self-hosted fonts, a border radius for buttons, cards, inputs and tiles, two header and two footer variants, and an editable main menu.
+- **Brand Studio**: ten colours in five pairs (page, surface, primary, secondary, accent), five self-hosted fonts, a border radius for buttons, cards, inputs and tiles, and two header and two footer variants.
 - **Brand library**: every folder in `src/brands/` named after a brand id is a brand and is found automatically. The **All brands** page lists them with a live mini preview, search by name or ID, and sorting. It stays usable with dozens of brands.
 - **Three defaults**: Brand Studio offers only SolisBet (1, light, purple and orange, 32px corners), NocturneBet (2, dark navy, pink and white, 16px corners) and GreenBet (3, dark with a green accent, sharp corners) as quick starts. The rest, such as AmberBet (4, dark brown and gold, serif font, with a CSS override file), are one click away in the library.
 - **Live preview**: a casino lobby with game rows, a search box, a jackpot banner and a join dialog. Switch between Mobile (360px), Tablet (768px) and Desktop widths.
 - **Component style guide**: typography, colours, buttons, cards, odds tiles, inputs, badges, game tiles, jackpot banner and dialog, each in its states.
 - **Contrast checker**: every colour pair shows its WCAG ratio (AA and AAA). Failing pairs warn but never block export.
-- **Export and import**: `brand-<id>.json` and `menu-<id>.json` (both re-importable) and `brand-<id>.tokens.css`. Reset returns to the preset. Edits are saved in the browser.
+- **Menus tab**: a separate screen to edit the header menu and up to three footer columns per brand, with submenus, order, who sees each item (logged out or logged in), icons and images by path, and shared defaults for all brands. It previews the real header and footer on mobile, tablet and desktop, logged out or logged in.
+- **Export and import**: `brand-<id>.json` (re-importable) and `brand-<id>.tokens.css` from Brand Studio, `menu-<id>.json` from the Menus tab. Reset returns to the preset. Edits are saved in the browser.
 - **No runtime font requests**: fonts come from `@fontsource` packages, not Google Fonts.
 
 | 1 SolisBet | 2 NocturneBet |
@@ -37,9 +38,9 @@ White-label products ship the same frontend to many brands. Each brand needs its
 | --- | --- |
 | ![All brands](docs/screenshots/brands.png) | ![Components page](docs/screenshots/components.png) |
 
-| Mobile preview |
-| --- |
-| ![Mobile preview](docs/screenshots/mobile.png) |
+| Mobile preview | Menus tab |
+| --- | --- |
+| ![Mobile preview](docs/screenshots/mobile.png) | ![Menus tab](docs/screenshots/menus.png) |
 
 ## Quick start
 
@@ -65,7 +66,7 @@ A brand is a folder, `src/brands/<id>/`, with three files and one optional one:
 | File | What it holds |
 | --- | --- |
 | `brand.json` | Design tokens and the header and footer variants (below) |
-| `menu.json` | Main navigation: `{ "items": ["Home", "Casino", ...] }`, 1 to 8 items |
+| `menu.json` | This brand's menus: items for the header and footer columns (see Menus below) |
 | `logo.svg` | The logo, with the designer's own colours |
 | `overrides.css` | Optional CSS for what tokens cannot express (see below) |
 
@@ -119,11 +120,24 @@ Exported `tokens.css` looks like this:
 
 ## Adding a brand
 
-1. Copy the last folder in `src/brands/` and name it with the next number, for example `5`. In `brand.json` set `"id": 5` and change the name, colours, font, radius and variants. Edit `menu.json`, and replace `logo.svg` with the new logo. Or build the brand in Brand Studio, set the Brand ID, and press **Export brand** and **Export menu**. Save the files in the folder as `brand.json` and `menu.json`.
+1. Copy the last folder in `src/brands/` and name it with the next number, for example `5`. In `brand.json` set `"id": 5` and change the name, colours, font, radius and variants. Edit `menu.json` (or build it in the Menus tab and export it), and replace `logo.svg` with the new logo. Or build the tokens in Brand Studio, set the Brand ID, press **Export brand**, and save the file in the folder as `brand.json`.
 2. That is all. The folder is discovered automatically and appears on the **All brands** page. A missing file, an invalid file, a folder name that does not match the id, or an unsafe logo fails at startup with a readable message.
 3. Only if the tokens cannot express a design detail, add `src/brands/5/overrides.css`. It is loaded automatically.
 
 To change which three brands Brand Studio offers as defaults, edit `DEFAULT_BRAND_IDS` in `src/brands/presets.ts`.
+
+### Menus
+
+A brand shows two kinds of menu entries: its own (`src/brands/<id>/menu.json`) and the **shared** ones (`src/menus/shared.json`), which are added to every brand. Legal links or the logged-in reports pages live there, so they are written once.
+
+- **Places (slots)**: the header and three footer columns. Each has a title and a flag to show or hide it. A hidden title stays as the accessible name of the menu. A brand can override a title, and otherwise inherits the shared one.
+- **Items**: page name, page link (`/path`, `#anchor` or `https://`), open in a new tab, enabled, who sees it (logged out, logged in, or both), and where it appears. One item can appear in several places, each with its own order.
+- **Submenus**: one level deep. An item with a submenu may have a blank link, and then it only opens the submenu (it is hidden when the visitor sees none of its entries). In the header they open on hover or keyboard focus. In the collapsed mobile menu they are listed under their parent. In the footer they are an indented list.
+- **Icon and image**: set by path, a file in `public/` such as `/menu-assets/icon-star.svg`, or an https URL. An icon keeps its own colours and is decorative. An image replaces the text and needs alt text, which is the accessible name of the link. This is a demo, so there is no upload.
+- **Hide or replace a shared item**: a brand lists a shared item's id in `hideShared` to hide it, or defines an item with the same id to replace it.
+- **Checks**: `parseMenuFile` validates every menu file at startup and in the Menus tab. Links cannot be `javascript:` or `data:`, ids must be unique, and an image without alt text is rejected.
+
+The **Menus** tab edits all of this. Choose to edit one brand's menus or the shared ones (for a brand, pick it), pick a place, and edit the items. Changes are saved in your browser, and they also show in Brand Studio's preview. Use **Export menu.json** and save the file as `src/brands/<id>/menu.json` (or `src/menus/shared.json`) to make the change part of the project. **Reset to project file** drops your browser edits.
 
 ### Logo
 
@@ -143,6 +157,8 @@ src/
   brands/       brand types, brand loader, font list and font imports
     <id>/       one folder per brand: brand.json, menu.json, logo.svg, optional overrides.css
     overrides.ts  loads every overrides.css, imported last in main.tsx
+  menus/        menu model: types, validation, shared + brand merge, shared.json, browser storage
+  menu-manager/ the Menus tab (editor and preview)
   components/   Button, Card, Input, OddsTile, GameTile, GameRow, GameArt,
                 Header, Footer, Logo, JackpotBanner, JoinDialog, components.css
   data/         games.json (fictional games for the lobby)
@@ -157,7 +173,7 @@ src/
 
 - **CSS variables over CSS-in-JS**: theme switches are a style change, with no runtime library and no re-render of the tree.
 - **Five colour pairs, not single colours**: every background is paired with its text colour, so contrast is checked per pair and a component can never end up with text on the wrong background.
-- **Validate on the way in**: imported JSON and localStorage data go through `parseBrand` and `parseMenu`, and logos through `parseLogoSvg`, which return a readable error instead of throwing.
+- **Validate on the way in**: imported JSON and localStorage data go through `parseBrand` and `parseMenuFile`, and logos through `parseLogoSvg`, which return a readable error instead of throwing.
 - **Native elements first**: the join dialog uses `<dialog>`, and the odds tiles are real buttons with `aria-pressed`.
 - **Generated game art**: covers are SVG drawn in code, so the repo needs no image licences.
 
@@ -165,6 +181,7 @@ src/
 
 - Visible focus styles, keyboard-operable controls and labelled form fields.
 - Odds changes are announced to screen readers, not shown by colour alone.
+- Menus are `nav` landmarks named by their title. Image links use their alt text as the link name. Submenus open on keyboard focus, not on hover only.
 - Logos are inlined with a text alternative (`role="img"` and the brand name); the decorative inner SVG is ignored by screen readers.
 - Contrast is checked per colour pair against WCAG AA (4.5:1) and AAA (7:1).
 - The jackpot counter stands still when reduced motion is requested.
@@ -172,7 +189,8 @@ src/
 ## Known limitations
 
 - No automated tests yet.
-- Studio edits the menu but not the logo, which is a file in the brand folder. Footer links are fixed.
+- The logo is a file in the brand folder and is not edited in the app. Menu icons and images are set by path, with no upload.
+- Submenus go one level deep, and submenu entries have no icon or image field in the editor.
 - Game art is simple placeholder illustration.
 - Brands cannot yet be loaded from a URL or file outside the Studio.
 

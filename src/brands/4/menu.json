@@ -1,3 +1,158 @@
 {
-  "items": ["Home", "Slots", "Live casino", "Table games", "Jackpots", "Promotions"]
+  "slots": {},
+  "items": [
+    {
+      "id": "home",
+      "label": "Home",
+      "href": "/",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": true,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": null,
+      "placements": [
+        {
+          "slot": "header",
+          "order": 10
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "slots",
+      "label": "Slots",
+      "href": "/slots",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": true,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": null,
+      "placements": [
+        {
+          "slot": "header",
+          "order": 20
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "live",
+      "label": "Live casino",
+      "href": "/live",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": true,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": null,
+      "placements": [
+        {
+          "slot": "header",
+          "order": 30
+        }
+      ],
+      "children": [
+        {
+          "id": "roulette",
+          "label": "Live roulette",
+          "href": "/live/roulette",
+          "newTab": false,
+          "enabled": true,
+          "visibility": {
+            "loggedOut": true,
+            "loggedIn": true
+          },
+          "icon": null,
+          "image": null,
+          "order": 10
+        },
+        {
+          "id": "blackjack",
+          "label": "Live blackjack",
+          "href": "/live/blackjack",
+          "newTab": false,
+          "enabled": true,
+          "visibility": {
+            "loggedOut": true,
+            "loggedIn": true
+          },
+          "icon": null,
+          "image": null,
+          "order": 20
+        }
+      ]
+    },
+    {
+      "id": "tables",
+      "label": "Table games",
+      "href": "/tables",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": true,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": null,
+      "placements": [
+        {
+          "slot": "header",
+          "order": 40
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "jackpots",
+      "label": "Jackpots",
+      "href": "/jackpots",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": true,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": {
+        "src": "/menu-assets/jackpots-wordmark.svg",
+        "alt": "Jackpots"
+      },
+      "placements": [
+        {
+          "slot": "header",
+          "order": 50
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "promotions",
+      "label": "Promotions",
+      "href": "/promotions",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": true,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": null,
+      "placements": [
+        {
+          "slot": "header",
+          "order": 60
+        }
+      ],
+      "children": []
+    }
+  ],
+  "hideShared": []
 }

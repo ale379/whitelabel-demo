@@ -1,12 +1,12 @@
 import { parseLogoSvg } from '../utils/validateLogo.ts'
 import { parseBrand } from '../utils/validateBrand.ts'
-import { parseMenu } from '../utils/validateMenu.ts'
+import { parseMenuFile } from '../menus/validate.ts'
 import type { Brand } from './types.ts'
 
 /**
  * Every brand is a folder named after its id (src/brands/1, src/brands/2, ...) with three files:
  *   brand.json  design tokens, header and footer variants
- *   menu.json   main navigation: { "items": ["Home", ...] }
+ *   menu.json   this brand's menus (header, footer columns); shared items come from src/menus
  *   logo.svg    the logo, drawn by the designer with its own colours
  * An optional overrides.css is loaded separately (see overrides.ts).
  * Folders are discovered automatically: to add a brand, add a folder. All names, colours and
@@ -44,7 +44,7 @@ function loadAll(): readonly Brand[] {
       throw new Error(`${where}/brand.json has id ${parsedConfig.brand.id}, so the folder must be named ${parsedConfig.brand.id || 'after its id'}.`)
     }
 
-    const parsedMenu = parseMenu(menu)
+    const parsedMenu = parseMenuFile(menu)
     if (!parsedMenu.ok) throw new Error(`Invalid ${where}/menu.json: ${parsedMenu.error}`)
 
     const parsedLogo = parseLogoSvg(logo, `logo${folder}-`)

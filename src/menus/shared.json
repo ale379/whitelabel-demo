@@ -1,0 +1,266 @@
+{
+  "slots": {
+    "header": {
+      "title": "Main menu",
+      "showTitle": false
+    },
+    "footer1": {
+      "title": "Company",
+      "showTitle": true
+    },
+    "footer2": {
+      "title": "Support",
+      "showTitle": true
+    },
+    "footer3": {
+      "title": "Legal",
+      "showTitle": true
+    }
+  },
+  "items": [
+    {
+      "id": "about",
+      "label": "About",
+      "href": "/about",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": true,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": null,
+      "placements": [
+        {
+          "slot": "footer1",
+          "order": 10
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "careers",
+      "label": "Careers",
+      "href": "/careers",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": true,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": null,
+      "placements": [
+        {
+          "slot": "footer1",
+          "order": 20
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "href": "/contact",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": true,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": null,
+      "placements": [
+        {
+          "slot": "footer1",
+          "order": 30
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "help",
+      "label": "Help centre",
+      "href": "/help",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": true,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": null,
+      "placements": [
+        {
+          "slot": "footer2",
+          "order": 10
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "responsible-play",
+      "label": "Responsible play",
+      "href": "/responsible-play",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": true,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": null,
+      "placements": [
+        {
+          "slot": "footer2",
+          "order": 20
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "verification",
+      "label": "Verification",
+      "href": "/verification",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": false,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": null,
+      "placements": [
+        {
+          "slot": "footer2",
+          "order": 30
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "terms",
+      "label": "Terms",
+      "href": "/terms",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": true,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": null,
+      "placements": [
+        {
+          "slot": "footer3",
+          "order": 10
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "privacy",
+      "label": "Privacy",
+      "href": "/privacy",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": true,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": null,
+      "placements": [
+        {
+          "slot": "footer3",
+          "order": 20
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "cookies",
+      "label": "Cookies",
+      "href": "/cookies",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": true,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": null,
+      "placements": [
+        {
+          "slot": "footer3",
+          "order": 30
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "reports",
+      "label": "Reports",
+      "href": "/reports",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": false,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": null,
+      "placements": [
+        {
+          "slot": "header",
+          "order": 100
+        }
+      ],
+      "children": [
+        {
+          "id": "activity",
+          "label": "Activity report",
+          "href": "/reports/activity",
+          "newTab": false,
+          "enabled": true,
+          "visibility": {
+            "loggedOut": true,
+            "loggedIn": true
+          },
+          "icon": null,
+          "image": null,
+          "order": 10
+        },
+        {
+          "id": "sessions",
+          "label": "Session history",
+          "href": "/reports/sessions",
+          "newTab": false,
+          "enabled": true,
+          "visibility": {
+            "loggedOut": true,
+            "loggedIn": true
+          },
+          "icon": null,
+          "image": null,
+          "order": 20
+        },
+        {
+          "id": "limits",
+          "label": "My limits",
+          "href": "/reports/limits",
+          "newTab": false,
+          "enabled": true,
+          "visibility": {
+            "loggedOut": true,
+            "loggedIn": true
+          },
+          "icon": null,
+          "image": null,
+          "order": 30
+        }
+      ]
+    }
+  ],
+  "hideShared": []
+}

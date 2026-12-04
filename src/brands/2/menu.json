@@ -1,3 +1,132 @@
 {
-  "items": ["Home", "Casino", "Live", "Tables", "Promotions"]
+  "slots": {
+    "footer1": {
+      "title": "About us"
+    }
+  },
+  "items": [
+    {
+      "id": "home",
+      "label": "Home",
+      "href": "/",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": true,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": null,
+      "placements": [
+        {
+          "slot": "header",
+          "order": 10
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "casino",
+      "label": "Casino",
+      "href": "/casino",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": true,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": null,
+      "placements": [
+        {
+          "slot": "header",
+          "order": 20
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "live",
+      "label": "Live",
+      "href": "/live",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": true,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": null,
+      "placements": [
+        {
+          "slot": "header",
+          "order": 30
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "tables",
+      "label": "Tables",
+      "href": "/tables",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": true,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": null,
+      "placements": [
+        {
+          "slot": "header",
+          "order": 40
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "promotions",
+      "label": "Promotions",
+      "href": "/promotions",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": true,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": null,
+      "placements": [
+        {
+          "slot": "header",
+          "order": 50
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "about",
+      "label": "Our story",
+      "href": "/our-story",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": true,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": null,
+      "placements": [
+        {
+          "slot": "footer1",
+          "order": 10
+        }
+      ],
+      "children": []
+    }
+  ],
+  "hideShared": [
+    "careers"
+  ]
 }

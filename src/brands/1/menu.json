@@ -1,3 +1,129 @@
 {
-  "items": ["Home", "Casino", "Live casino", "Table games", "Instant", "Promotions"]
+  "slots": {},
+  "items": [
+    {
+      "id": "home",
+      "label": "Home",
+      "href": "/",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": true,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": null,
+      "placements": [
+        {
+          "slot": "header",
+          "order": 10
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "casino",
+      "label": "Casino",
+      "href": "/casino",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": true,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": null,
+      "placements": [
+        {
+          "slot": "header",
+          "order": 20
+        }
+      ],
+      "children": [
+        {
+          "id": "slots",
+          "label": "Slots",
+          "href": "/casino/slots",
+          "newTab": false,
+          "enabled": true,
+          "visibility": {
+            "loggedOut": true,
+            "loggedIn": true
+          },
+          "icon": null,
+          "image": null,
+          "order": 10
+        },
+        {
+          "id": "live",
+          "label": "Live casino",
+          "href": "/casino/live",
+          "newTab": false,
+          "enabled": true,
+          "visibility": {
+            "loggedOut": true,
+            "loggedIn": true
+          },
+          "icon": null,
+          "image": null,
+          "order": 20
+        },
+        {
+          "id": "tables",
+          "label": "Table games",
+          "href": "/casino/tables",
+          "newTab": false,
+          "enabled": true,
+          "visibility": {
+            "loggedOut": true,
+            "loggedIn": true
+          },
+          "icon": null,
+          "image": null,
+          "order": 30
+        }
+      ]
+    },
+    {
+      "id": "instant",
+      "label": "Instant",
+      "href": "/instant",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": true,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": null,
+      "placements": [
+        {
+          "slot": "header",
+          "order": 30
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "promotions",
+      "label": "Promotions",
+      "href": "/promotions",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": true,
+        "loggedIn": true
+      },
+      "icon": "/menu-assets/icon-star.svg",
+      "image": null,
+      "placements": [
+        {
+          "slot": "header",
+          "order": 40
+        }
+      ],
+      "children": []
+    }
+  ],
+  "hideShared": []
 }

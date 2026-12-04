@@ -61,8 +61,6 @@ export function useBrandStudio() {
   const importBrand = (imported: BrandConfig) =>
     setBrand((current) => ({ ...imported, menu: current.menu, logoSvg: current.logoSvg }))
 
-  const setMenu = (menu: readonly string[]) => setBrand((current) => ({ ...current, menu }))
-
   return {
     brand,
     basePresetId,
@@ -77,6 +75,5 @@ export function useBrandStudio() {
     applyPreset,
     reset,
     importBrand,
-    setMenu,
   }
 }

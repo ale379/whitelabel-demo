@@ -1,3 +1,131 @@
 {
-  "items": ["Lobby", "Slots", "Live", "Tables", "Instant", "Offers"]
+  "slots": {
+    "footer2": {
+      "title": "Help",
+      "showTitle": false
+    }
+  },
+  "items": [
+    {
+      "id": "lobby",
+      "label": "Lobby",
+      "href": "/",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": true,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": null,
+      "placements": [
+        {
+          "slot": "header",
+          "order": 10
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "slots",
+      "label": "Slots",
+      "href": "/slots",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": true,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": null,
+      "placements": [
+        {
+          "slot": "header",
+          "order": 20
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "live",
+      "label": "Live",
+      "href": "/live",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": true,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": null,
+      "placements": [
+        {
+          "slot": "header",
+          "order": 30
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "tables",
+      "label": "Tables",
+      "href": "/tables",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": true,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": null,
+      "placements": [
+        {
+          "slot": "header",
+          "order": 40
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "instant",
+      "label": "Instant",
+      "href": "/instant",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": true,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": null,
+      "placements": [
+        {
+          "slot": "header",
+          "order": 50
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "offers",
+      "label": "Offers",
+      "href": "/offers",
+      "newTab": false,
+      "enabled": true,
+      "visibility": {
+        "loggedOut": true,
+        "loggedIn": true
+      },
+      "icon": null,
+      "image": null,
+      "placements": [
+        {
+          "slot": "header",
+          "order": 60
+        }
+      ],
+      "children": []
+    }
+  ],
+  "hideShared": []
 }

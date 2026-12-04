@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import type { Brand } from './brands/types.ts'
 import { LibraryPage } from './library/LibraryPage.tsx'
+import { MenuManagerPage } from './menu-manager/MenuManagerPage.tsx'
 import { StudioPage } from './studio/StudioPage.tsx'
 import { saveBrand } from './utils/storage.ts'
 import './app.css'
 
-type View = 'studio' | 'brands'
+type View = 'studio' | 'brands' | 'menus'
 
 function App() {
   const [view, setView] = useState<View>('studio')
@@ -36,11 +37,21 @@ function App() {
         >
           All brands
         </button>
+        <button
+          type="button"
+          className="app-nav__tab"
+          aria-current={view === 'menus' ? 'page' : undefined}
+          onClick={() => setView('menus')}
+        >
+          Menus
+        </button>
       </nav>
       {view === 'studio' ? (
-        <StudioPage onBrowseBrands={() => setView('brands')} />
-      ) : (
+        <StudioPage onBrowseBrands={() => setView('brands')} onOpenMenus={() => setView('menus')} />
+      ) : view === 'brands' ? (
         <LibraryPage onOpen={openInStudio} />
+      ) : (
+        <MenuManagerPage />
       )}
     </>
   )

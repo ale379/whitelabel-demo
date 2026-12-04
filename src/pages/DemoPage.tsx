@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import type { Brand } from '../brands/types.ts'
+import type { ResolvedMenu } from '../menus/resolve.ts'
+import type { AuthState } from '../menus/types.ts'
 import { brandToStyle } from '../theme/cssVars.ts'
 import { Button } from '../components/Button.tsx'
 import { Footer } from '../components/Footer.tsx'
-import type { FooterGroup } from '../components/Footer.tsx'
 import { GameRow } from '../components/GameRow.tsx'
 import { GameTile } from '../components/GameTile.tsx'
 import { Header } from '../components/Header.tsx'
@@ -14,14 +15,14 @@ import { isArtId } from '../components/artIds.ts'
 import categories from '../data/games.json'
 import '../components/components.css'
 
-const FOOTER_GROUPS: readonly FooterGroup[] = [
-  { title: 'Company', links: ['About', 'Careers', 'Contact'] },
-  { title: 'Support', links: ['Help centre', 'Responsible play', 'Verification'] },
-  { title: 'Legal', links: ['Terms', 'Privacy', 'Cookies'] },
-]
-
 /** A basic casino lobby that uses every component. Brand tokens are applied on the container only. */
-export function DemoPage({ brand }: { brand: Brand }) {
+interface DemoPageProps {
+  brand: Brand
+  menu: ResolvedMenu
+  auth: AuthState
+}
+
+export function DemoPage({ brand, menu, auth }: DemoPageProps) {
   const [query, setQuery] = useState('')
   const [joinOpen, setJoinOpen] = useState(false)
   const needle = query.trim().toLowerCase()
@@ -39,7 +40,8 @@ export function DemoPage({ brand }: { brand: Brand }) {
         brandName={brand.name}
         logoSvg={brand.logoSvg}
         variant={brand.headerVariant}
-        navItems={brand.menu.filter((item) => item.trim() !== '')}
+        menu={menu}
+        auth={auth}
       />
 
       <main className="wl-demo">
@@ -94,7 +96,8 @@ export function DemoPage({ brand }: { brand: Brand }) {
         brandName={brand.name}
         logoSvg={brand.logoSvg}
         variant={brand.footerVariant}
-        groups={FOOTER_GROUPS}
+        menu={menu}
+        auth={auth}
       />
     </div>
   )

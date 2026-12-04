@@ -7,11 +7,6 @@ export function brandToJson(brand: Brand): string {
   return `${JSON.stringify(brandToConfig(brand), null, 2)}\n`
 }
 
-/** The menu as JSON: the content of menu.json. Pass labels that already passed parseMenu. */
-export function menuToJson(menu: readonly string[]): string {
-  return `${JSON.stringify({ items: menu }, null, 2)}\n`
-}
-
 /** The brand as a ready-to-paste CSS token block, scoped by data-brand. */
 export function brandToCss(brand: Brand): string {
   const lines = Object.entries(brandToVariables(brand)).map(
@@ -27,9 +22,8 @@ export function brandToCss(brand: Brand): string {
   ].join('\n')
 }
 
-export function exportFileName(brand: Brand, kind: 'json' | 'menu' | 'css'): string {
-  if (kind === 'json') return `brand-${brand.id}.json`
-  return kind === 'menu' ? `menu-${brand.id}.json` : `brand-${brand.id}.tokens.css`
+export function exportFileName(brand: Brand, kind: 'json' | 'css'): string {
+  return kind === 'json' ? `brand-${brand.id}.json` : `brand-${brand.id}.tokens.css`
 }
 
 export function downloadText(fileName: string, text: string, mimeType: string): void {

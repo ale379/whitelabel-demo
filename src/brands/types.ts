@@ -1,3 +1,5 @@
+import type { MenuFile } from '../menus/types.ts'
+
 export const COLOR_TOKENS = [
   'background',
   'text',
@@ -45,18 +47,13 @@ export interface BrandConfig {
   footerVariant: FooterVariant
 }
 
-/** Menu limits, enforced by parseMenu. */
-export const MENU_MAX_ITEMS = 8
-export const MENU_MAX_LABEL = 20
-export const DEFAULT_MENU: readonly string[] = ['Home', 'Casino', 'Live casino', 'Promotions']
-
 /**
  * One complete brand, as the components use it. On disk it is a folder, src/brands/<id>/:
- * brand.json (BrandConfig), menu.json (menu), logo.svg (logoSvg) and optional overrides.css.
+ * brand.json (BrandConfig), menu.json (MenuFile), logo.svg (logoSvg) and optional overrides.css.
  */
 export interface Brand extends BrandConfig {
-  /** Main navigation labels, in order. */
-  menu: readonly string[]
+  /** The brand's own menu file. It is combined with the shared menu when shown (see resolveMenu). */
+  menu: MenuFile
   /** The validated logo markup, or null to show the generic mark with the brand name. */
   logoSvg: string | null
 }

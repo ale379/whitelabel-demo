@@ -1,12 +1,12 @@
 import { useId, useState } from 'react'
 import { COLOR_PAIRS } from '../brands/types.ts'
 import type { FooterVariant, HeaderVariant } from '../brands/types.ts'
+import { useResolvedMenu } from '../menus/useResolvedMenu.ts'
 import { DemoPage } from '../pages/DemoPage.tsx'
 import { StyleGuidePage } from '../pages/StyleGuidePage.tsx'
 import { ColorPairControl } from './ColorPairControl.tsx'
 import { ExportPanel } from './ExportPanel.tsx'
 import { FontControl } from './FontControl.tsx'
-import { MenuControl } from './MenuControl.tsx'
 import { PresetPicker } from './PresetPicker.tsx'
 import { RadiusControl } from './RadiusControl.tsx'
 import { VariantControl } from './VariantControl.tsx'
@@ -40,9 +40,15 @@ const VIEWS = [
 
 type ViewId = (typeof VIEWS)[number]['id']
 
-export function StudioPage({ onBrowseBrands }: { onBrowseBrands: () => void }) {
+interface StudioPageProps {
+  onBrowseBrands: () => void
+  onOpenMenus: () => void
+}
+
+export function StudioPage({ onBrowseBrands, onOpenMenus }: StudioPageProps) {
   const studio = useBrandStudio()
   const { brand } = studio
+  const menu = useResolvedMenu(brand.id, brand.menu)
   const nameId = useId()
   const brandIdFieldId = useId()
   const [previewId, setPreviewId] = useState<PreviewWidthId>('desktop')
@@ -156,20 +162,17 @@ export function StudioPage({ onBrowseBrands }: { onBrowseBrands: () => void }) {
 
           <section className="studio-section" aria-labelledby="studio-content">
             <h2 id="studio-content">Content</h2>
-            <MenuControl items={brand.menu} onChange={studio.setMenu} />
             <p className="studio-hint">
               The logo is a designed file, <code>logo.svg</code> in the brand folder, so Studio does
-              not edit it. Changing the brand keeps the logo it was opened with.
+              not edit it. Menus have their own tab.
             </p>
+            <button type="button" className="studio-link" onClick={onOpenMenus}>
+              Edit menus
+            </button>
           </section>
         </div>
 
-        <ExportPanel
-          brand={brand}
-          onImportBrand={studio.importBrand}
-          onImportMenu={studio.setMenu}
-          onReset={studio.reset}
-        />
+        <ExportPanel brand={brand} onImport={studio.importBrand} onReset={studio.reset} />
       </aside>
 
       <main className="studio-stage">
@@ -207,7 +210,7 @@ export function StudioPage({ onBrowseBrands }: { onBrowseBrands: () => void }) {
             className="studio-frame"
             style={{ width: preview.width ? `${preview.width}px` : '100%' }}
           >
-            {view === 'lobby' ? <DemoPage brand={brand} /> : <StyleGuidePage brand={brand} />}
+            {view === 'lobby' ? <DemoPage brand={brand} menu={menu} auth="loggedOut" /> : <StyleGuidePage brand={brand} />}
           </div>
         </div>
       </main>

@@ -1,7 +1,7 @@
 import type { Brand } from '../brands/types.ts'
 import { brandToConfig, parseBrand } from './validateBrand.ts'
 import { parseLogoSvg } from './validateLogo.ts'
-import { parseMenu } from './validateMenu.ts'
+import { parseMenuFile } from '../menus/validate.ts'
 
 const STORAGE_KEY = 'brand-studio:current-brand'
 
@@ -15,7 +15,7 @@ export function loadBrand(): Brand | null {
     const { config, menu, logoSvg } = stored as Record<string, unknown>
 
     const parsedConfig = parseBrand(config)
-    const parsedMenu = parseMenu({ items: menu })
+    const parsedMenu = parseMenuFile(menu)
     const parsedLogo = logoSvg === null ? null : parseLogoSvg(logoSvg)
     if (!parsedConfig.ok || !parsedMenu.ok || (parsedLogo && !parsedLogo.ok)) return null
 

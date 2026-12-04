@@ -1,0 +1,137 @@
+/* The Menus tab reuses the Brand Studio layout (studio.css) and adds a few list styles. */
+
+.studio-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-weight: 400;
+}
+
+.studio-check input {
+  margin-top: 3px;
+}
+
+.menu-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.menu-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-row {
+  border: 1px solid var(--studio-border);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.menu-row__summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+}
+
+.menu-row__text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.menu-row__text .studio-hint {
+  overflow-wrap: anywhere;
+}
+
+.menu-row__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.menu-badge {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #eef0ff;
+  color: var(--studio-accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.menu-row__actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 4px;
+}
+
+.menu-editor {
+  display: grid;
+  gap: 14px;
+  padding: 12px 10px 14px;
+  border-top: 1px solid var(--studio-border);
+  background: #f8f9fc;
+}
+
+.menu-editor__danger {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.menu-sub {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-sub__row {
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--studio-border);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.menu-sub__fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.menu-sub__field {
+  display: block;
+}
+
+.menu-sub__field .studio-label {
+  margin: 0;
+}
+
+.menu-sub__fields .studio-text {
+  min-width: 0;
+}
+
+.menu-sub__flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 13px;
+}
+
+.menu-sub__buttons {
+  display: flex;
+  gap: 4px;
+}
+
+.studio-text[aria-invalid='true'] {
+  border-color: var(--studio-error, #b3261e);
+}
