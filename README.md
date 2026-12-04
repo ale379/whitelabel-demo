@@ -2,6 +2,8 @@
 
 One React component library, any brand. This is a multi-brand theming demo: design tokens drive colours, fonts, corner radius and layout variants, and **Brand Studio** lets you build a brand live, check WCAG contrast and export it as JSON or CSS.
 
+Source: [github.com/ale379/whitelabel-demo](https://github.com/ale379/whitelabel-demo).
+
 The demo brands, game names and artwork are all invented. There is no real betting logic, authentication or payments.
 
 ![Brand Studio with the SolisBet preset](docs/screenshots/studio-1-solisbet.png)
@@ -47,6 +49,8 @@ White-label products ship the same frontend to many brands. Each brand needs its
 You need Node 20.19+ or 22.12+.
 
 ```bash
+git clone https://github.com/ale379/whitelabel-demo.git
+cd whitelabel-demo
 npm install
 npm run dev
 ```
@@ -200,4 +204,4 @@ React 19, TypeScript (strict), Vite, ESLint, `@fontsource` fonts. No UI framewor
 
 ## License
 
-Add a `LICENSE` file (MIT is a good fit) and update this section.
+[MIT](LICENSE). Free to use, copy and modify, with the copyright notice kept.

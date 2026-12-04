@@ -3,7 +3,7 @@
 Context for Claude Code when working in this repo. Keep it short and true: update it when behaviour changes.
 
 ## What this is
-A public portfolio repo (GitHub: whitelabel-demo) showing how one React component library serves many brands through design tokens. It targets iGaming-style UI (casino lobby, odds tiles) but uses only invented brands, games and mock data. Audience: recruiters and engineering managers who spend a few minutes here. It must be easy to run, easy to read and visibly well engineered.
+A public portfolio repo (GitHub: https://github.com/ale379/whitelabel-demo, MIT licence) showing how one React component library serves many brands through design tokens. It targets iGaming-style UI (casino lobby, odds tiles) but uses only invented brands, games and mock data. Audience: recruiters and engineering managers who spend a few minutes here. It must be easy to run, easy to read and visibly well engineered.
 
 Two screens:
 - **Brand Studio**: a theme editor. Pick or edit a brand, see it live in a lobby or a component style guide at 360, 768 or full width, check contrast, then export.
