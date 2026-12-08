@@ -118,6 +118,29 @@
   font-weight: 700;
 }
 
+.library__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.library__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  border: 1px solid #3949c8;
+  border-radius: 8px;
+  background: #fff;
+  color: #3949c8;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.library__link:hover {
+  background: #eef0ff;
+}
+
 .library__open {
   min-height: 40px;
   border: 1px solid #3949c8;

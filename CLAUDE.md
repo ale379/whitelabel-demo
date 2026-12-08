@@ -5,9 +5,11 @@ Context for Claude Code when working in this repo. Keep it short and true: updat
 ## What this is
 A public portfolio repo (GitHub: https://github.com/ale379/whitelabel-demo, MIT licence) showing how one React component library serves many brands through design tokens. It targets iGaming-style UI (casino lobby, odds tiles) but uses only invented brands, games and mock data. Audience: recruiters and engineering managers who spend a few minutes here. It must be easy to run, easy to read and visibly well engineered.
 
-Two screens:
+Screens:
 - **Brand Studio**: a theme editor. Pick or edit a brand, see it live in a lobby or a component style guide at 360, 768 or full width, check contrast, then export.
 - **All brands**: a library page that lists every brand with a mini preview, search and sorting.
+- **Menus**: the menu editor (see Menus below).
+- **Brand site**: `/?brand=<id>` shows one brand's lobby on its own, without the tools (add `&user=in` for a logged-in visitor). The All brands page links to it.
 
 ## Hard rules
 - No code, assets, naming, copy or data from any employer or past client.
@@ -81,6 +83,9 @@ Code is in `src/menus/` (model) and `src/menu-manager/` (the Menus tab). Data: `
 - **Components**: `Header` and `Footer` take `menu` (a `ResolvedMenu`) and `auth` (`'loggedOut' | 'loggedIn'`) and render links with `MenuAnchor`. Header submenus use CSS (hover and `:focus-within`) and are listed under their parent in the collapsed mobile menu.
 - **Menus tab**: `useMenuManager` holds the working copies. A change is saved to localStorage (`src/menus/store.ts`) once `parseMenuFile` accepts it, and Studio reads the edits through `useResolvedMenu`. Export gives `menu-<id>.json` or `shared-menu.json` to save into the project. The preview is the real Header and Footer at 360, 768 or full width, logged out or logged in.
 
+## Brand sites
+`src/site/`. `siteRequest.ts` (unit tested) has `siteRequestFromQuery` (reads `?brand=<id>` and `&user=in`, an invalid id becomes `null`) and `brandSiteUrl` (uses `import.meta.env.BASE_URL`, so it also works under `/whitelabel-demo/`). `SitePage.tsx` renders the same `DemoPage` the Studio previews, with `useResolvedMenu` (so Menus tab edits show in the same browser) and the brand name in `document.title`. `App.tsx` picks `SitePage` or the tools (`Workspace`) once at start. It is one `index.html` with a query string, so GitHub Pages needs no extra routing. Links to a brand site always come from `brandSiteUrl`.
+
 ## Tokens
 `brandToStyle()` (`src/theme/cssVars.ts`) maps a brand to CSS variables on a `.wl-root` container that also carries `data-brand="<id>"`. The Studio panel sits outside it, so only the preview is themed.
 
@@ -122,6 +127,7 @@ src/
     overrides.ts  loads every overrides.css, imported last in main.tsx
   menus/        menu model: types, validate, resolve, store, shared.json
   menu-manager/ the Menus tab
+  site/         a brand's own page (?brand=<id>)
   components/   Button, Card, Input, OddsTile, GameTile, GameRow, GameArt (+ artIds.ts),
                 Header, Footer, Logo, JackpotBanner, JoinDialog, components.css
   data/         games.json (fictional games).
@@ -145,6 +151,5 @@ Visible focus styles, labelled fields, keyboard-operable controls, `aria-pressed
 
 ## Not done yet
 - Component and browser tests (Testing Library, Playwright). Unit tests for logic exist.
-- A demo page that loads an exported brand JSON from a file or URL, without the Studio panel.
 - Logo is not editable in the app (it is a file). Menu icons and images are paths, not uploads. Submenus are one level deep, and submenu entries have no icon or image field in the editor.
 - Prettier is not set up.

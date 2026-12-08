@@ -44,6 +44,24 @@
   color: #fff;
 }
 
+.app-nav__tab--highlight {
+  border-color: #ffd166;
+  background: #ffd166;
+  color: #1b1f27;
+}
+
+.app-nav__tab--highlight:hover {
+  background: #ffe29a;
+  color: #1b1f27;
+}
+
+.app-nav__tab--highlight[aria-current='page'] {
+  border-color: #fff;
+  background: #ffd166;
+  color: #1b1f27;
+  box-shadow: 0 0 0 2px #1b1f27, 0 0 0 4px #ffd166;
+}
+
 .app-nav__tab:focus-visible {
   outline: 3px solid #9aa4ff;
   outline-offset: 2px;

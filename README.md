@@ -27,6 +27,7 @@ White-label products ship the same frontend to many brands. Each brand needs its
 - **Component style guide**: typography, colours, buttons, cards, odds tiles, inputs, badges, game tiles, jackpot banner and dialog, each in its states.
 - **Contrast checker**: every colour pair shows its WCAG ratio (AA and AAA). Failing pairs warn but never block export.
 - **Menus tab**: a separate screen to edit the header menu and up to three footer columns per brand, with submenus, order, who sees each item (logged out or logged in), icons and images by path, and shared defaults for all brands. It previews the real header and footer on mobile, tablet and desktop, logged out or logged in.
+- **Brand sites**: every brand has its own page, opened with `?brand=<id>` (for example `/?brand=2`), with no Studio or tools around it. It is the real lobby with the brand's header, menu, footer and logo. Add `&user=in` to see it as a logged-in visitor. The All brands page has a **View site** link for each brand.
 - **Export and import**: `brand-<id>.json` (re-importable) and `brand-<id>.tokens.css` from Brand Studio, `menu-<id>.json` from the Menus tab. Reset returns to the preset. Edits are saved in the browser.
 - **No runtime font requests**: fonts come from `@fontsource` packages, not Google Fonts.
 
@@ -45,6 +46,10 @@ White-label products ship the same frontend to many brands. Each brand needs its
 | Mobile preview | Menus tab |
 | --- | --- |
 | ![Mobile preview](docs/screenshots/mobile.png) | ![Menus tab](docs/screenshots/menus.png) |
+
+| A brand's own site (`?brand=2`) |
+| --- |
+| ![NocturneBet site](docs/screenshots/site.png) |
 
 ## Quick start
 
@@ -146,6 +151,10 @@ A brand shows two kinds of menu entries: its own (`src/brands/<id>/menu.json`) a
 
 The **Menus** tab edits all of this. Choose to edit one brand's menus or the shared ones (for a brand, pick it), pick a place, and edit the items. Changes are saved in your browser, and they also show in Brand Studio's preview. Use **Export menu.json** and save the file as `src/brands/<id>/menu.json` (or `src/menus/shared.json`) to make the change part of the project. **Reset to project file** drops your browser edits.
 
+### Brand sites
+
+`/?brand=<id>` shows one brand's site on its own (`src/site/`). `siteRequestFromQuery` reads the id (a positive whole number, otherwise the page says the brand was not found) and `&user=in`, and `App.tsx` renders `SitePage` instead of the tools. The page is the same `DemoPage` the Studio previews, with the brand's tokens, resolved menu and logo, and the brand name in the tab title. On GitHub Pages the links are `https://ale379.github.io/whitelabel-demo/?brand=1` to `?brand=4`. It needs no server routing, because it is the same `index.html` with a query string.
+
 ### Logo
 
 `logo.svg` is a normal designer export and keeps its own colours. Nothing is rewritten, so there is no rule about colour variables. The logo is inlined into the page, so it must be a single `<svg>` with a `viewBox`, sized in CSS by height. It cannot contain scripts, links to other files or a `<style>` block (class names would leak into other brands; export with inline attributes instead). Ids such as gradients are prefixed per brand automatically, so two logos never clash. Because the colours are fixed, a logo has to read on the brand's header and footer backgrounds. The demo logos use a small plate behind the wordmark for this.
@@ -166,6 +175,7 @@ src/
     overrides.ts  loads every overrides.css, imported last in main.tsx
   menus/        menu model: types, validation, shared + brand merge, shared.json, browser storage
   menu-manager/ the Menus tab (editor and preview)
+  site/         a brand's own page, opened with ?brand=<id>
   components/   Button, Card, Input, OddsTile, GameTile, GameRow, GameArt,
                 Header, Footer, Logo, JackpotBanner, JoinDialog, components.css
   data/         games.json (fictional games for the lobby)
@@ -207,7 +217,8 @@ Every push to `main` publishes the site to GitHub Pages (`.github/workflows/page
 - The logo is a file in the brand folder and is not edited in the app. Menu icons and images are set by path, with no upload.
 - Submenus go one level deep, and submenu entries have no icon or image field in the editor.
 - Game art is simple placeholder illustration.
-- Brands cannot yet be loaded from a URL or file outside the Studio.
+- Brand sites are the same single page with a query string, not separate routes or pages with their own content.
+- Brands cannot be loaded from a file or URL outside the project.
 
 ## Tech
 

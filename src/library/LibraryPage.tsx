@@ -4,6 +4,7 @@ import { FONT_OPTIONS } from '../brands/fonts.ts'
 import type { Brand } from '../brands/types.ts'
 import { brandToStyle } from '../theme/cssVars.ts'
 import { Logo } from '../components/Logo.tsx'
+import { brandSiteUrl } from '../site/siteRequest.ts'
 import './library.css'
 
 type SortKey = 'id' | 'name'
@@ -101,14 +102,25 @@ export function LibraryPage({ onOpen }: LibraryPageProps) {
                 </h2>
                 <p>{describe(brand)}</p>
               </div>
-              <button
-                type="button"
-                className="library__open"
-                onClick={() => onOpen(brand)}
-                aria-label={`Open ${brand.name} in Brand Studio`}
-              >
-                Open in Studio
-              </button>
+              <div className="library__actions">
+                <a
+                  className="library__link"
+                  href={brandSiteUrl(brand.id)}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={`View the ${brand.name} site in a new tab`}
+                >
+                  View site
+                </a>
+                <button
+                  type="button"
+                  className="library__open"
+                  onClick={() => onOpen(brand)}
+                  aria-label={`Open ${brand.name} in Brand Studio`}
+                >
+                  Open in Studio
+                </button>
+              </div>
             </li>
           ))}
         </ul>

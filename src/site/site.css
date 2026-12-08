@@ -1,0 +1,17 @@
+/* A brand's site on its own page: the brand background fills the whole window. */
+
+.site-page {
+  min-height: 100vh;
+  background: var(--color-background);
+}
+
+.site-missing {
+  max-width: 480px;
+  margin: 15vh auto;
+  padding: 0 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.site-missing h1 {
+  margin: 0 0 12px;
+}

@@ -3,12 +3,15 @@ import type { Brand } from './brands/types.ts'
 import { LibraryPage } from './library/LibraryPage.tsx'
 import { MenuManagerPage } from './menu-manager/MenuManagerPage.tsx'
 import { StudioPage } from './studio/StudioPage.tsx'
+import { SitePage } from './site/SitePage.tsx'
+import { siteRequestFromQuery } from './site/siteRequest.ts'
 import { saveBrand } from './utils/storage.ts'
 import './app.css'
 
 type View = 'studio' | 'brands' | 'menus'
 
-function App() {
+/** The tools: Brand Studio, All brands and Menus. */
+function Workspace() {
   const [view, setView] = useState<View>('studio')
 
   // Brand Studio loads the saved brand when it mounts, so opening a brand is "save, then switch".
@@ -32,18 +35,18 @@ function App() {
         <button
           type="button"
           className="app-nav__tab"
-          aria-current={view === 'brands' ? 'page' : undefined}
-          onClick={() => setView('brands')}
-        >
-          All brands
-        </button>
-        <button
-          type="button"
-          className="app-nav__tab"
           aria-current={view === 'menus' ? 'page' : undefined}
           onClick={() => setView('menus')}
         >
           Menus
+        </button>
+        <button
+          type="button"
+          className="app-nav__tab app-nav__tab--highlight"
+          aria-current={view === 'brands' ? 'page' : undefined}
+          onClick={() => setView('brands')}
+        >
+          All brands
         </button>
       </nav>
       {view === 'studio' ? (
@@ -55,6 +58,12 @@ function App() {
       )}
     </>
   )
+}
+
+function App() {
+  // A link such as ?brand=3 shows that brand's site on its own, without the tools around it.
+  const [request] = useState(() => siteRequestFromQuery(window.location.search))
+  return request ? <SitePage request={request} /> : <Workspace />
 }
 
 export default App
