@@ -152,5 +152,6 @@ Visible focus styles, labelled fields, keyboard-operable controls, `aria-pressed
 - Never commit secrets, `.env` files or `.claude/` (it is in `.gitignore`).
 
 ## Not done yet
+- Translations and localisation are out of scope on purpose: all text is English.
 - Browser tests (Playwright) and a manual keyboard and screen-reader pass of the Studio. Unit, component and axe tests exist.
 - Logo is not editable in the app (it is a file). Menu icons and images are paths, not uploads. Submenus are one level deep, and submenu entries have no icon or image field in the editor.

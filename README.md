@@ -220,6 +220,7 @@ Every push to `main` publishes the site to GitHub Pages (`.github/workflows/page
 - Game art is simple placeholder illustration.
 - Brand sites are the same single page with a query string, not separate routes or pages with their own content.
 - Brands cannot be loaded from a file or URL outside the project.
+- No translations or localisation: all text is English, and right-to-left layouts are not covered.
 
 ## Tech
 
