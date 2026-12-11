@@ -1,0 +1,12 @@
+# Generated or not source
+dist
+node_modules
+package-lock.json
+
+# Logos are designer exports and must stay byte-for-byte as delivered
+*.svg
+
+# Images and documentation
+docs
+public
+*.md

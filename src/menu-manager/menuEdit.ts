@@ -24,12 +24,18 @@ export function uniqueId(base: string, taken: ReadonlySet<string>): string {
   return id
 }
 
-export function orderIn(item: { placements: readonly Placement[] }, slot: SlotId): number | undefined {
+export function orderIn(
+  item: { placements: readonly Placement[] },
+  slot: SlotId,
+): number | undefined {
   return item.placements.find((placement) => placement.slot === slot)?.order
 }
 
 /** A position after the last item already in the slot, with room to slide items in between. */
-export function nextOrder(items: readonly { placements: readonly Placement[] }[], slot: SlotId): number {
+export function nextOrder(
+  items: readonly { placements: readonly Placement[] }[],
+  slot: SlotId,
+): number {
   const orders = items.flatMap((item) => orderIn(item, slot) ?? [])
   return orders.length === 0 ? 10 : Math.max(...orders) + 10
 }
@@ -88,7 +94,11 @@ export function setPlacement(item: MenuItem, slot: SlotId, on: boolean, order: n
   return { ...item, placements: on ? [...others, { slot, order }] : others }
 }
 
-export function withItem(file: MenuFile, id: string, change: (item: MenuItem) => MenuItem): MenuFile {
+export function withItem(
+  file: MenuFile,
+  id: string,
+  change: (item: MenuItem) => MenuItem,
+): MenuFile {
   return { ...file, items: file.items.map((item) => (item.id === id ? change(item) : item)) }
 }
 

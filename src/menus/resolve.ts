@@ -1,5 +1,13 @@
 import { SLOT_IDS } from './types.ts'
-import type { AuthState, MenuFile, MenuItem, SlotConfig, SlotId, SlotSettings, SubLink } from './types.ts'
+import type {
+  AuthState,
+  MenuFile,
+  MenuItem,
+  SlotConfig,
+  SlotId,
+  SlotSettings,
+  SubLink,
+} from './types.ts'
 
 export interface ResolvedItem extends MenuItem {
   source: 'brand' | 'shared'
@@ -42,7 +50,10 @@ export function resolveMenu(shared: MenuFile, brand: MenuFile | null): ResolvedM
   }
 }
 
-export function seesLink(link: { enabled: boolean; label: string; visibility: { loggedOut: boolean; loggedIn: boolean } }, auth: AuthState): boolean {
+export function seesLink(
+  link: { enabled: boolean; label: string; visibility: { loggedOut: boolean; loggedIn: boolean } },
+  auth: AuthState,
+): boolean {
   return link.enabled && link.label.trim() !== '' && link.visibility[auth]
 }
 
@@ -61,12 +72,16 @@ export function itemsInSlot(menu: ResolvedMenu, slot: SlotId): ResolvedItem[] {
 
 /** What a visitor sees in one slot: disabled entries and entries hidden for them are left out. */
 export function visibleEntries(menu: ResolvedMenu, slot: SlotId, auth: AuthState): VisibleEntry[] {
-  return itemsInSlot(menu, slot)
-    .filter((item) => seesLink(item, auth))
-    .map((item) => ({
-      item,
-      children: item.children.filter((child) => seesLink(child, auth)).toSorted((a, b) => a.order - b.order),
-    }))
-    // An item without a link only opens its submenu, so it is useless once that is empty.
-    .filter(({ item, children }) => item.href !== '' || children.length > 0)
+  return (
+    itemsInSlot(menu, slot)
+      .filter((item) => seesLink(item, auth))
+      .map((item) => ({
+        item,
+        children: item.children
+          .filter((child) => seesLink(child, auth))
+          .toSorted((a, b) => a.order - b.order),
+      }))
+      // An item without a link only opens its submenu, so it is useless once that is empty.
+      .filter(({ item, children }) => item.href !== '' || children.length > 0)
+  )
 }

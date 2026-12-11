@@ -16,7 +16,13 @@ interface MenuPreviewProps {
 export function MenuPreview({ brand, menu, auth }: MenuPreviewProps) {
   return (
     <div className="wl-root" data-brand={brand.id} style={brandToStyle(brand)}>
-      <Header brandName={brand.name} logoSvg={brand.logoSvg} variant={brand.headerVariant} menu={menu} auth={auth} />
+      <Header
+        brandName={brand.name}
+        logoSvg={brand.logoSvg}
+        variant={brand.headerVariant}
+        menu={menu}
+        auth={auth}
+      />
       <main className="wl-demo">
         <section className="wl-promo" aria-labelledby="menu-preview-title">
           <span className="wl-badge">Preview</span>
@@ -27,7 +33,13 @@ export function MenuPreview({ brand, menu, auth }: MenuPreviewProps) {
           </p>
         </section>
       </main>
-      <Footer brandName={brand.name} logoSvg={brand.logoSvg} variant={brand.footerVariant} menu={menu} auth={auth} />
+      <Footer
+        brandName={brand.name}
+        logoSvg={brand.logoSvg}
+        variant={brand.footerVariant}
+        menu={menu}
+        auth={auth}
+      />
     </div>
   )
 }

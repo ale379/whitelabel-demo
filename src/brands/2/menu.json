@@ -126,7 +126,5 @@
       "children": []
     }
   ],
-  "hideShared": [
-    "careers"
-  ]
+  "hideShared": ["careers"]
 }

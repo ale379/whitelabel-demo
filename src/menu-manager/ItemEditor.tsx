@@ -50,7 +50,10 @@ export function ItemEditor({ item, nextOrderIn, onChange, onDelete }: ItemEditor
           placeholder="/casino"
           onChange={(event) => patch({ href: event.target.value })}
         />
-        <p className="studio-hint">A page path (/casino), an anchor (#top) or an https:// link. It can be blank when the item has a submenu.</p>
+        <p className="studio-hint">
+          A page path (/casino), an anchor (#top) or an https:// link. It can be blank when the item
+          has a submenu.
+        </p>
         <label className="studio-check">
           <input
             type="checkbox"
@@ -123,7 +126,9 @@ export function ItemEditor({ item, nextOrderIn, onChange, onDelete }: ItemEditor
           className="studio-text"
           value={item.icon ?? ''}
           placeholder="/menu-assets/icon-star.svg"
-          onChange={(event) => patch({ icon: event.target.value === '' ? null : event.target.value })}
+          onChange={(event) =>
+            patch({ icon: event.target.value === '' ? null : event.target.value })
+          }
         />
         <p className="studio-hint">
           A path to a file in <code>public/</code> or an https:// link. It keeps its own colours.
@@ -155,10 +160,7 @@ export function ItemEditor({ item, nextOrderIn, onChange, onDelete }: ItemEditor
         />
       </fieldset>
 
-      <SubmenuEditor
-        entries={item.children}
-        onChange={(children) => patch({ children })}
-      />
+      <SubmenuEditor entries={item.children} onChange={(children) => patch({ children })} />
 
       <div className="menu-editor__danger">
         {confirmDelete ? (

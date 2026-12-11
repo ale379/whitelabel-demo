@@ -69,7 +69,7 @@ export function ItemList({
               <div className="menu-row__summary">
                 <div className="menu-row__text">
                   <strong>{item.label || '(no name)'}</strong>
-                  <span className="studio-hint">{item.href || "(no link, opens its submenu)"}</span>
+                  <span className="studio-hint">{item.href || '(no link, opens its submenu)'}</span>
                   {badges.length > 0 ? (
                     <span className="menu-row__badges">
                       {badges.map((badge) => (

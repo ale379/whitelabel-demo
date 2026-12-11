@@ -6,7 +6,11 @@ interface JackpotBannerProps {
   start: number
 }
 
-const format = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })
+const format = new Intl.NumberFormat('en-GB', {
+  style: 'currency',
+  currency: 'EUR',
+  maximumFractionDigits: 0,
+})
 
 /** Surface-coloured strip with a ticking jackpot counter. The counter stands still for reduced-motion users. */
 export function JackpotBanner({ label, start }: JackpotBannerProps) {

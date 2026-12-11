@@ -25,13 +25,15 @@ npm install
 npm run dev       # Vite dev server
 npm run build     # tsc -b, then vite build
 npm run lint      # ESLint
+npm run format    # Prettier, write
+npm run format:check  # Prettier, check only (CI runs this)
 npm test           # Vitest (run once); npm run test:watch to watch
 npm run preview   # serve the production build
 ```
 Node 20.19+ or 22.12+. Tests are Vitest unit tests next to the code (`*.test.ts`) and cover logic only (no DOM, no component tests). CI is `.github/workflows/ci.yml`: lint, test, build on push to main and on pull requests. `.github/workflows/pages.yml` deploys `dist/` to GitHub Pages on push to main (Pages source must be set to GitHub Actions in the repo settings). `vite.config.ts` takes `base` from `BASE_PATH` (the workflow sets `/whitelabel-demo/`). Menu asset paths must go through `assetUrl()`, and never hard-code a leading `/` for files in `public/`.
 
 ## Stack
-Vite, React 19 with the React Compiler lint rules, TypeScript (strict, `erasableSyntaxOnly`, `verbatimModuleSyntax`), plain CSS with custom properties, `@fontsource` fonts (self-hosted, no Google Fonts requests), Vitest, ESLint 10. No UI framework and no CSS-in-JS.
+Vite, React 19 with the React Compiler lint rules, TypeScript (strict, `erasableSyntaxOnly`, `verbatimModuleSyntax`), plain CSS with custom properties, `@fontsource` fonts (self-hosted, no Google Fonts requests), Vitest, ESLint 10 and Prettier (`.prettierrc.json`: no semicolons, single quotes, 100 columns). No UI framework and no CSS-in-JS.
 
 Code conventions:
 - Import with explicit file extensions (`./Button.tsx`, `../utils/contrast.ts`).
@@ -152,4 +154,3 @@ Visible focus styles, labelled fields, keyboard-operable controls, `aria-pressed
 ## Not done yet
 - Component and browser tests (Testing Library, Playwright). Unit tests for logic exist.
 - Logo is not editable in the app (it is a file). Menu icons and images are paths, not uploads. Submenus are one level deep, and submenu entries have no icon or image field in the editor.
-- Prettier is not set up.

@@ -36,7 +36,14 @@ describe('isSafeTarget / isSafeAsset', () => {
   })
 
   it('rejects script and data links, http, spaces and blanks', () => {
-    for (const bad of ['javascript:alert(1)', 'data:text/html,x', 'http://x.test', '/a b', '', 'casino']) {
+    for (const bad of [
+      'javascript:alert(1)',
+      'data:text/html,x',
+      'http://x.test',
+      '/a b',
+      '',
+      'casino',
+    ]) {
       expect(isSafeTarget(bad)).toBe(false)
     }
   })
@@ -84,9 +91,20 @@ describe('parseMenuFile', () => {
   it('rejects duplicate ids, bad ids, unknown slots and duplicate placements', () => {
     expect(parseMenuFile(file(link(), link())).ok).toBe(false)
     expect(parseMenuFile(file(link({ id: 'Bad Id' }))).ok).toBe(false)
-    expect(parseMenuFile(file(link({ placements: [{ slot: 'sidebar', order: 1 }] }))).ok).toBe(false)
+    expect(parseMenuFile(file(link({ placements: [{ slot: 'sidebar', order: 1 }] }))).ok).toBe(
+      false,
+    )
     expect(
-      parseMenuFile(file(link({ placements: [{ slot: 'header', order: 1 }, { slot: 'header', order: 2 }] }))).ok,
+      parseMenuFile(
+        file(
+          link({
+            placements: [
+              { slot: 'header', order: 1 },
+              { slot: 'header', order: 2 },
+            ],
+          }),
+        ),
+      ).ok,
     ).toBe(false)
   })
 

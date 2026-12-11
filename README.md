@@ -67,6 +67,7 @@ Other scripts:
 ```bash
 npm run build    # type-check and production build
 npm run lint     # ESLint
+npm run format   # Prettier (format:check only checks)
 npm test         # unit tests (Vitest)
 npm run preview  # serve the production build
 ```

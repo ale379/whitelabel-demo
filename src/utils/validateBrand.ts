@@ -6,7 +6,15 @@ import {
   MAX_RADIUS,
   RADIUS_GROUPS,
 } from '../brands/types.ts'
-import type { Brand, BrandConfig, Colors, FontId, FooterVariant, HeaderVariant, Radius } from '../brands/types.ts'
+import type {
+  Brand,
+  BrandConfig,
+  Colors,
+  FontId,
+  FooterVariant,
+  HeaderVariant,
+  Radius,
+} from '../brands/types.ts'
 import { normalizeHex } from './contrast.ts'
 
 export type ParseResult = { ok: true; brand: BrandConfig } | { ok: false; error: string }

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { parseLogoSvg } from './validateLogo.ts'
 
-const good = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect id="a" fill="#f00" width="10" height="10"/></svg>'
+const good =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect id="a" fill="#f00" width="10" height="10"/></svg>'
 
 describe('parseLogoSvg', () => {
   it('accepts a plain designer svg and keeps its colours', () => {
@@ -29,7 +30,9 @@ describe('parseLogoSvg', () => {
   })
 
   it('accepts a nested <svg> inside the root', () => {
-    expect(parseLogoSvg('<svg viewBox="0 0 9 9"><svg viewBox="0 0 1 1"><rect/></svg></svg>').ok).toBe(true)
+    expect(
+      parseLogoSvg('<svg viewBox="0 0 9 9"><svg viewBox="0 0 1 1"><rect/></svg></svg>').ok,
+    ).toBe(true)
   })
 
   it.each([

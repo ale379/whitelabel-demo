@@ -47,7 +47,8 @@ export function SlotSettingsPanel({
       </label>
       {forBrand && (overridden.title || overridden.showTitle) ? (
         <p className="studio-hint">
-          Shared: &ldquo;{sharedValue.title}&rdquo;, title {sharedValue.showTitle ? 'shown' : 'hidden'}.{' '}
+          Shared: &ldquo;{sharedValue.title}&rdquo;, title{' '}
+          {sharedValue.showTitle ? 'shown' : 'hidden'}.{' '}
           {overridden.title ? (
             <button type="button" className="studio-link" onClick={() => onUseShared('title')}>
               Use the shared title

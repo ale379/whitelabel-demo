@@ -65,9 +65,7 @@ export function Footer({ brandName, logoSvg, variant, menu, auth }: FooterProps)
         </div>
         {columns.map((column) => (
           <nav key={column.slot} aria-label={column.title}>
-            <h3 className={column.showTitle ? 'wl-footer__title' : 'wl-sr-only'}>
-              {column.title}
-            </h3>
+            <h3 className={column.showTitle ? 'wl-footer__title' : 'wl-sr-only'}>{column.title}</h3>
             <ul>
               {column.entries.map(({ item, children }) => (
                 <li key={item.id}>

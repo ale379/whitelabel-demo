@@ -42,7 +42,8 @@ describe('brand folders', () => {
 
   it('shows the shared reports menu only to logged-in visitors', () => {
     const menu = resolveMenu(SHARED_MENU, ALL_BRANDS[0].menu)
-    const ids = (auth: 'loggedOut' | 'loggedIn') => visibleEntries(menu, 'header', auth).map((entry) => entry.item.id)
+    const ids = (auth: 'loggedOut' | 'loggedIn') =>
+      visibleEntries(menu, 'header', auth).map((entry) => entry.item.id)
     expect(ids('loggedOut')).not.toContain('reports')
     expect(ids('loggedIn')).toContain('reports')
   })

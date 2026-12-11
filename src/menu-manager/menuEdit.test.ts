@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import type { MenuItem, SubLink } from '../menus/types.ts'
-import { makeItem, makeSubLink, moveChild, nextOrder, orderAfterMove, setPlacement, slugify, uniqueId } from './menuEdit.ts'
+import {
+  makeItem,
+  makeSubLink,
+  moveChild,
+  nextOrder,
+  orderAfterMove,
+  setPlacement,
+  slugify,
+  uniqueId,
+} from './menuEdit.ts'
 
 describe('slugify and uniqueId', () => {
   it('makes a valid id from a name', () => {
@@ -41,7 +50,9 @@ describe('orderAfterMove', () => {
 
   it('actually changes the position', () => {
     const order = orderAfterMove(list, 'a', 1)!
-    const after = list.map((entry) => (entry.id === 'a' ? { ...entry, order } : entry)).sort((x, y) => x.order - y.order)
+    const after = list
+      .map((entry) => (entry.id === 'a' ? { ...entry, order } : entry))
+      .sort((x, y) => x.order - y.order)
     expect(after.map((entry) => entry.id)).toEqual(['b', 'a', 'c'])
   })
 })
@@ -66,8 +77,12 @@ describe('placements', () => {
   it('adds, replaces and removes a placement for one slot', () => {
     const added = setPlacement(base, 'footer1', true, 5)
     expect(added.placements).toHaveLength(2)
-    expect(setPlacement(added, 'footer1', true, 7).placements.find((p) => p.slot === 'footer1')?.order).toBe(7)
-    expect(setPlacement(added, 'header', false, 0).placements.map((p) => p.slot)).toEqual(['footer1'])
+    expect(
+      setPlacement(added, 'footer1', true, 7).placements.find((p) => p.slot === 'footer1')?.order,
+    ).toBe(7)
+    expect(setPlacement(added, 'header', false, 0).placements.map((p) => p.slot)).toEqual([
+      'footer1',
+    ])
   })
 
   it('puts a new item after the last one in a slot', () => {

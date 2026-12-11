@@ -36,9 +36,12 @@ const file = (items: MenuItem[], extra: Partial<MenuFile> = {}): MenuFile => ({
 })
 
 describe('resolveMenu', () => {
-  const shared = file([item('terms', { placements: [{ slot: 'footer3', order: 10 }] }), item('help')], {
-    slots: { footer3: { title: 'Legal', showTitle: true } },
-  })
+  const shared = file(
+    [item('terms', { placements: [{ slot: 'footer3', order: 10 }] }), item('help')],
+    {
+      slots: { footer3: { title: 'Legal', showTitle: true } },
+    },
+  )
 
   it('adds shared items to every brand and marks their source', () => {
     const menu = resolveMenu(shared, file([item('home')]))
@@ -73,7 +76,12 @@ describe('itemsInSlot', () => {
     const shared = file([item('s', { placements: [{ slot: 'header', order: 20 }] })])
     const brand = file([
       item('b2', { placements: [{ slot: 'header', order: 20 }] }),
-      item('b1', { placements: [{ slot: 'header', order: 5 }, { slot: 'footer1', order: 99 }] }),
+      item('b1', {
+        placements: [
+          { slot: 'header', order: 5 },
+          { slot: 'footer1', order: 99 },
+        ],
+      }),
     ])
     const menu = resolveMenu(shared, brand)
     expect(itemsInSlot(menu, 'header').map((entry) => entry.id)).toEqual(['b1', 'b2', 's'])
@@ -100,13 +108,21 @@ describe('visibleEntries', () => {
       file([]),
       file([
         item('public'),
-        item('members', { visibility: { loggedOut: false, loggedIn: true }, placements: [{ slot: 'header', order: 20 }] }),
+        item('members', {
+          visibility: { loggedOut: false, loggedIn: true },
+          placements: [{ slot: 'header', order: 20 }],
+        }),
         item('off', { enabled: false, placements: [{ slot: 'header', order: 30 }] }),
         item('blank', { label: '  ', placements: [{ slot: 'header', order: 40 }] }),
       ]),
     )
-    expect(visibleEntries(menu, 'header', 'loggedOut').map((entry) => entry.item.id)).toEqual(['public'])
-    expect(visibleEntries(menu, 'header', 'loggedIn').map((entry) => entry.item.id)).toEqual(['public', 'members'])
+    expect(visibleEntries(menu, 'header', 'loggedOut').map((entry) => entry.item.id)).toEqual([
+      'public',
+    ])
+    expect(visibleEntries(menu, 'header', 'loggedIn').map((entry) => entry.item.id)).toEqual([
+      'public',
+      'members',
+    ])
   })
 
   it('filters and sorts submenu entries', () => {
@@ -129,7 +145,12 @@ describe('visibleEntries', () => {
   it('hides a blank-link item when none of its submenu entries is visible', () => {
     const menu = resolveMenu(
       file([]),
-      file([item('reports', { href: '', children: [sub('a', { visibility: { loggedOut: false, loggedIn: true } })] })]),
+      file([
+        item('reports', {
+          href: '',
+          children: [sub('a', { visibility: { loggedOut: false, loggedIn: true } })],
+        }),
+      ]),
     )
     expect(visibleEntries(menu, 'header', 'loggedOut')).toEqual([])
     expect(visibleEntries(menu, 'header', 'loggedIn')).toHaveLength(1)

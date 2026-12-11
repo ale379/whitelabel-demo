@@ -27,7 +27,10 @@ describe('contrastRatio', () => {
   })
 
   it('does not depend on the order of the colours', () => {
-    expect(contrastRatio('#123456', '#fedcba')).toBeCloseTo(contrastRatio('#fedcba', '#123456')!, 10)
+    expect(contrastRatio('#123456', '#fedcba')).toBeCloseTo(
+      contrastRatio('#fedcba', '#123456')!,
+      10,
+    )
   })
 
   it('matches a known WCAG value (#767676 on white is about 4.54)', () => {

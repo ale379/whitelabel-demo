@@ -41,7 +41,9 @@ function loadAll(): readonly Brand[] {
     const parsedConfig = parseBrand(config)
     if (!parsedConfig.ok) throw new Error(`Invalid ${where}/brand.json: ${parsedConfig.error}`)
     if (parsedConfig.brand.id === 0 || String(parsedConfig.brand.id) !== folder) {
-      throw new Error(`${where}/brand.json has id ${parsedConfig.brand.id}, so the folder must be named ${parsedConfig.brand.id || 'after its id'}.`)
+      throw new Error(
+        `${where}/brand.json has id ${parsedConfig.brand.id}, so the folder must be named ${parsedConfig.brand.id || 'after its id'}.`,
+      )
     }
 
     const parsedMenu = parseMenuFile(menu)

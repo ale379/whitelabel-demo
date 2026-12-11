@@ -12,14 +12,21 @@ type SortKey = 'id' | 'name'
 /** A tiny page made of the brand's own tokens, so each card shows the real look. */
 function MiniPreview({ brand }: { brand: Brand }) {
   return (
-    <div className="library-mini" data-brand={brand.id} style={brandToStyle(brand)} aria-hidden="true">
+    <div
+      className="library-mini"
+      data-brand={brand.id}
+      style={brandToStyle(brand)}
+      aria-hidden="true"
+    >
       <div className="library-mini__bar">
         <Logo name={brand.name} svg={brand.logoSvg} />
       </div>
       <div className="library-mini__body">
         <div className="library-mini__hero">Play</div>
         <div className="library-mini__row">
-          <span /><span /><span />
+          <span />
+          <span />
+          <span />
         </div>
       </div>
     </div>
@@ -46,7 +53,8 @@ export function LibraryPage({ onOpen }: LibraryPageProps) {
 
   const needle = query.trim().toLowerCase()
   const brands = ALL_BRANDS.filter(
-    (brand) => brand.name.toLowerCase().includes(needle) || String(brand.id) === needle.replace('#', ''),
+    (brand) =>
+      brand.name.toLowerCase().includes(needle) || String(brand.id) === needle.replace('#', ''),
   ).toSorted((a, b) => (sort === 'id' ? a.id - b.id : a.name.localeCompare(b.name)))
 
   return (
@@ -55,8 +63,8 @@ export function LibraryPage({ onOpen }: LibraryPageProps) {
         <div>
           <h1>Brands</h1>
           <p className="library__hint">
-            {ALL_BRANDS.length} {ALL_BRANDS.length === 1 ? 'brand' : 'brands'} in this project. Add one
-            by adding a folder to <code>src/brands/</code> named after its ID.
+            {ALL_BRANDS.length} {ALL_BRANDS.length === 1 ? 'brand' : 'brands'} in this project. Add
+            one by adding a folder to <code>src/brands/</code> named after its ID.
           </p>
         </div>
         <div className="library__tools">
@@ -72,7 +80,11 @@ export function LibraryPage({ onOpen }: LibraryPageProps) {
           </div>
           <div className="library__field">
             <label htmlFor={sortId}>Sort by</label>
-            <select id={sortId} value={sort} onChange={(event) => setSort(event.target.value as SortKey)}>
+            <select
+              id={sortId}
+              value={sort}
+              onChange={(event) => setSort(event.target.value as SortKey)}
+            >
               <option value="id">ID</option>
               <option value="name">Name</option>
             </select>

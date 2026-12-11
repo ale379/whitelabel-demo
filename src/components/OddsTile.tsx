@@ -9,7 +9,14 @@ interface OddsTileProps {
   onToggle?: () => void
 }
 
-export function OddsTile({ label, odds, selected = false, locked = false, change, onToggle }: OddsTileProps) {
+export function OddsTile({
+  label,
+  odds,
+  selected = false,
+  locked = false,
+  change,
+  onToggle,
+}: OddsTileProps) {
   const changeText = change === 'up' ? 'Odds increased' : change === 'down' ? 'Odds decreased' : ''
   return (
     <button

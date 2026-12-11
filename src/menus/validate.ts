@@ -124,7 +124,8 @@ function parseChildren(input: unknown, where: string): Parsed<SubLink[]> {
     const link = parseLink(raw, `${where} submenu entry`)
     if (failed(link)) return link
     const order = isRecord(raw) ? parseOrder(raw.order) : null
-    if (order === null) return { error: `${where} submenu "${link.value.id}": "order" must be a number.` }
+    if (order === null)
+      return { error: `${where} submenu "${link.value.id}": "order" must be a number.` }
     if (isRecord(raw) && 'children' in raw) {
       return { error: `${where} submenu "${link.value.id}": submenus go one level deep.` }
     }
@@ -213,7 +214,10 @@ export function parseMenuFile(input: unknown): MenuResult {
     const children = parseChildren(record.children, where)
     if (failed(children)) return { ok: false, error: children.error }
     if (link.value.href === '' && children.value.length === 0) {
-      return { ok: false, error: `${where}: the link can only be blank when the item has a submenu.` }
+      return {
+        ok: false,
+        error: `${where}: the link can only be blank when the item has a submenu.`,
+      }
     }
     items.push({ ...link.value, placements: placements.value, children: children.value })
   }

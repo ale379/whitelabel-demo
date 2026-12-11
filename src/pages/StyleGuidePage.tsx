@@ -37,8 +37,16 @@ const TYPE_SCALE = [
   { label: 'Display / 2.25rem / 700', className: 'wl-guide__t-2xl', text: 'Welcome to the lobby' },
   { label: 'Heading / 1.75rem / 700', className: 'wl-guide__t-xl', text: 'Featured games' },
   { label: 'Title / 1.25rem / 700', className: 'wl-guide__t-lg', text: 'Mega Jackpot' },
-  { label: 'Body / 1rem / 400', className: 'wl-guide__t-md', text: 'Pick a game, place your stake and enjoy. This is body text used in cards and forms.' },
-  { label: 'Small / 0.875rem / 400', className: 'wl-guide__t-sm', text: 'Demo project with a fictional brand. No real betting or payments.' },
+  {
+    label: 'Body / 1rem / 400',
+    className: 'wl-guide__t-md',
+    text: 'Pick a game, place your stake and enjoy. This is body text used in cards and forms.',
+  },
+  {
+    label: 'Small / 0.875rem / 400',
+    className: 'wl-guide__t-sm',
+    text: 'Demo project with a fictional brand. No real betting or payments.',
+  },
 ] as const
 
 /**
@@ -64,7 +72,9 @@ export function StyleGuidePage({ brand }: { brand: Brand }) {
         <header className="wl-guide__intro">
           <span className="wl-badge">Style guide</span>
           <h1 className="wl-guide__title">{brand.name}</h1>
-          <p>Typography and components, in every state. Everything here comes from the brand tokens.</p>
+          <p>
+            Typography and components, in every state. Everything here comes from the brand tokens.
+          </p>
         </header>
 
         <Section id="g-type" title="Typography">
@@ -118,23 +128,41 @@ export function StyleGuidePage({ brand }: { brand: Brand }) {
             </Specimen>
             <Specimen label="Small">
               <div className="wl-guide__row">
-                <Button variant="primary" size="sm">Primary</Button>
-                <Button variant="secondary" size="sm">Secondary</Button>
-                <Button variant="accent" size="sm">Accent</Button>
+                <Button variant="primary" size="sm">
+                  Primary
+                </Button>
+                <Button variant="secondary" size="sm">
+                  Secondary
+                </Button>
+                <Button variant="accent" size="sm">
+                  Accent
+                </Button>
               </div>
             </Specimen>
             <Specimen label="Disabled">
               <div className="wl-guide__row">
-                <Button variant="primary" disabled>Primary</Button>
-                <Button variant="secondary" disabled>Secondary</Button>
-                <Button variant="accent" disabled>Accent</Button>
+                <Button variant="primary" disabled>
+                  Primary
+                </Button>
+                <Button variant="secondary" disabled>
+                  Secondary
+                </Button>
+                <Button variant="accent" disabled>
+                  Accent
+                </Button>
               </div>
             </Specimen>
             <Specimen label="Loading">
               <div className="wl-guide__row">
-                <Button variant="primary" loading>Primary</Button>
-                <Button variant="secondary" loading>Secondary</Button>
-                <Button variant="accent" loading>Accent</Button>
+                <Button variant="primary" loading>
+                  Primary
+                </Button>
+                <Button variant="secondary" loading>
+                  Secondary
+                </Button>
+                <Button variant="accent" loading>
+                  Accent
+                </Button>
               </div>
             </Specimen>
           </div>
@@ -150,8 +178,12 @@ export function StyleGuidePage({ brand }: { brand: Brand }) {
               <h3 className="wl-card__title">Card with actions</h3>
               <p>Use accent for the one action that matters most.</p>
               <div className="wl-guide__row wl-guide__row--top">
-                <Button variant="accent" size="sm">Claim bonus</Button>
-                <Button variant="secondary" size="sm">Details</Button>
+                <Button variant="accent" size="sm">
+                  Claim bonus
+                </Button>
+                <Button variant="secondary" size="sm">
+                  Details
+                </Button>
               </div>
             </Card>
           </div>
@@ -162,10 +194,27 @@ export function StyleGuidePage({ brand }: { brand: Brand }) {
             <p className="wl-event__meta">Demo League &middot; Today, 20:45</p>
             <h3 className="wl-event__title">Riverside FC vs Northgate United</h3>
             <div className="wl-guide__odds">
-              <OddsTile label="Default" odds="2.10" selected={picked.has('home')} onToggle={() => toggle('home')} />
+              <OddsTile
+                label="Default"
+                odds="2.10"
+                selected={picked.has('home')}
+                onToggle={() => toggle('home')}
+              />
               <OddsTile label="Selected" odds="3.40" selected />
-              <OddsTile label="Up" odds="1.85" change="up" selected={picked.has('up')} onToggle={() => toggle('up')} />
-              <OddsTile label="Down" odds="4.20" change="down" selected={picked.has('down')} onToggle={() => toggle('down')} />
+              <OddsTile
+                label="Up"
+                odds="1.85"
+                change="up"
+                selected={picked.has('up')}
+                onToggle={() => toggle('up')}
+              />
+              <OddsTile
+                label="Down"
+                odds="4.20"
+                change="down"
+                selected={picked.has('down')}
+                onToggle={() => toggle('down')}
+              />
               <OddsTile label="Locked" odds="2.75" locked />
             </div>
           </Card>

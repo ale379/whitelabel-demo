@@ -63,7 +63,11 @@ export function parseLogoSvg(source: unknown, idPrefix?: string): LogoResult {
         'The logo uses a <style> block, whose class names would affect other brands. Export it with inline attributes.',
     }
   }
-  if (/<\s*(script|foreignObject|iframe|object|embed|image)[\s>/]/i.test(svg) || /\son\w+\s*=/i.test(svg) || /javascript:/i.test(svg)) {
+  if (
+    /<\s*(script|foreignObject|iframe|object|embed|image)[\s>/]/i.test(svg) ||
+    /\son\w+\s*=/i.test(svg) ||
+    /javascript:/i.test(svg)
+  ) {
     return { ok: false, error: 'The logo contains scripts, embedded content or event handlers.' }
   }
   if (/href\s*=\s*["'](?!#)/i.test(svg)) {

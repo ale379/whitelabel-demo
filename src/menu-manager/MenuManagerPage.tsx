@@ -68,7 +68,10 @@ export function MenuManagerPage() {
   }
 
   const setSlotConfig = (patch: Partial<SlotConfig>) =>
-    menus.edit((menu) => ({ ...menu, slots: { ...menu.slots, [slot]: { ...menu.slots[slot], ...patch } } }))
+    menus.edit((menu) => ({
+      ...menu,
+      slots: { ...menu.slots, [slot]: { ...menu.slots[slot], ...patch } },
+    }))
 
   const useShared = (field: keyof SlotConfig) =>
     menus.edit((menu) => {
@@ -100,7 +103,10 @@ export function MenuManagerPage() {
     menus.edit((menu) => ({ ...menu, hideShared: [...new Set([...menu.hideShared, item.id])] }))
 
   const showShared = (id: string) =>
-    menus.edit((menu) => ({ ...menu, hideShared: menu.hideShared.filter((hidden) => hidden !== id) }))
+    menus.edit((menu) => ({
+      ...menu,
+      hideShared: menu.hideShared.filter((hidden) => hidden !== id),
+    }))
 
   const hiddenItems = shared.items.filter((item) => current.hideShared.includes(item.id))
 
@@ -220,7 +226,9 @@ export function MenuManagerPage() {
                     <div className="menu-row__summary">
                       <div className="menu-row__text">
                         <strong>{item.label}</strong>
-                        <span className="studio-hint">{item.href || "(no link, opens its submenu)"}</span>
+                        <span className="studio-hint">
+                          {item.href || '(no link, opens its submenu)'}
+                        </span>
                       </div>
                       <button
                         type="button"

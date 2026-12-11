@@ -77,7 +77,9 @@ export function SubmenuEditor({ entries, onChange }: SubmenuEditorProps) {
                   type="checkbox"
                   checked={child.visibility.loggedOut}
                   onChange={(event) =>
-                    patch(child.id, { visibility: { ...child.visibility, loggedOut: event.target.checked } })
+                    patch(child.id, {
+                      visibility: { ...child.visibility, loggedOut: event.target.checked },
+                    })
                   }
                 />
                 Logged out
@@ -87,7 +89,9 @@ export function SubmenuEditor({ entries, onChange }: SubmenuEditorProps) {
                   type="checkbox"
                   checked={child.visibility.loggedIn}
                   onChange={(event) =>
-                    patch(child.id, { visibility: { ...child.visibility, loggedIn: event.target.checked } })
+                    patch(child.id, {
+                      visibility: { ...child.visibility, loggedIn: event.target.checked },
+                    })
                   }
                 />
                 Logged in
@@ -135,4 +139,3 @@ export function SubmenuEditor({ entries, onChange }: SubmenuEditorProps) {
     </fieldset>
   )
 }
-

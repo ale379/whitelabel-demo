@@ -66,9 +66,7 @@ export function StudioPage({ onBrowseBrands, onOpenMenus }: StudioPageProps) {
         <div className="studio-panel__scroll">
           <header className="studio-panel__header">
             <h1>Brand Studio</h1>
-            <p className="studio-hint">
-              Build a brand, see it live on the right, then export it.
-            </p>
+            <p className="studio-hint">Build a brand, see it live on the right, then export it.</p>
           </header>
 
           <PresetPicker
@@ -210,7 +208,11 @@ export function StudioPage({ onBrowseBrands, onOpenMenus }: StudioPageProps) {
             className="studio-frame"
             style={{ width: preview.width ? `${preview.width}px` : '100%' }}
           >
-            {view === 'lobby' ? <DemoPage brand={brand} menu={menu} auth="loggedOut" /> : <StyleGuidePage brand={brand} />}
+            {view === 'lobby' ? (
+              <DemoPage brand={brand} menu={menu} auth="loggedOut" />
+            ) : (
+              <StyleGuidePage brand={brand} />
+            )}
           </div>
         </div>
       </main>
