@@ -189,7 +189,7 @@ src/
 
 ## Tests
 
-`npm test` runs Vitest on the logic, with no browser and no component rendering. It covers contrast maths, brand, menu and logo validation (including unsafe links and logos), the shared and brand menu merge (replace, hide, order, login visibility, blank-link items), menu editing helpers, export round trips, and a check that every folder in `src/brands/` loads and is readable. A GitHub Actions workflow runs lint, tests and the build on every push and pull request.
+`npm test` runs Vitest. Component tests (Testing Library on jsdom) cover Button, OddsTile, Input, JackpotBanner, JoinDialog, the lobby page (theming on its root, search, join dialog) and the brand library page (search, open in Studio). Logic tests cover contrast maths, brand, menu and logo validation (including unsafe links and logos), the shared and brand menu merge (replace, hide, order, login visibility, blank-link items), menu editing helpers, export round trips, and a check that every folder in `src/brands/` loads and is readable. A GitHub Actions workflow runs lint, tests and the build on every push and pull request.
 
 ## Deploy
 
@@ -214,7 +214,7 @@ Every push to `main` publishes the site to GitHub Pages (`.github/workflows/page
 
 ## Known limitations
 
-- Tests cover the logic (validation, menu merge, ordering, export, contrast) but not the React components or the browser UI.
+- Tests cover the logic and the main components, but there are no browser (end to end) tests yet.
 - The logo is a file in the brand folder and is not edited in the app. Menu icons and images are set by path, with no upload.
 - Submenus go one level deep, and submenu entries have no icon or image field in the editor.
 - Game art is simple placeholder illustration.
