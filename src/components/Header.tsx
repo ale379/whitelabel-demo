@@ -19,7 +19,7 @@ interface HeaderProps {
  * Two layouts, same props:
  * - classic: logo left, navigation in one row, actions right (primary colours)
  * - compact: centred logo, navigation on a second row (surface colours)
- * Submenus open on hover or keyboard focus. Below ~720px of container width both layouts
+ * Log in and Join move into the open menu when it collapses. Submenus open on hover or keyboard focus. Below ~720px of container width both layouts
  * collapse into a menu button, and submenus are listed under their parent.
  */
 export function Header({ brandName, logoSvg, variant, menu, auth }: HeaderProps) {
@@ -27,6 +27,24 @@ export function Header({ brandName, logoSvg, variant, menu, auth }: HeaderProps)
   const menuId = useId()
   const entries = visibleEntries(menu, 'header', auth)
   const { title, showTitle } = menu.slots.header
+
+  const renderActions = (className: string) =>
+    auth === 'loggedIn' ? (
+      <div className={className}>
+        <Button variant="secondary" size="sm">
+          My account
+        </Button>
+      </div>
+    ) : (
+      <div className={className}>
+        <Button variant="secondary" size="sm">
+          Log in
+        </Button>
+        <Button variant={variant === 'classic' ? 'accent' : 'primary'} size="sm">
+          Join
+        </Button>
+      </div>
+    )
 
   const nav = (
     <nav
@@ -51,6 +69,8 @@ export function Header({ brandName, logoSvg, variant, menu, auth }: HeaderProps)
           </li>
         ))}
       </ul>
+      {/* Same buttons as the top bar, shown only inside the collapsed menu on narrow widths. */}
+      {renderActions('wl-header__nav-actions')}
     </nav>
   )
 
@@ -66,31 +86,13 @@ export function Header({ brandName, logoSvg, variant, menu, auth }: HeaderProps)
     </button>
   )
 
-  const actions =
-    auth === 'loggedIn' ? (
-      <div className="wl-header__actions">
-        <Button variant="secondary" size="sm">
-          My account
-        </Button>
-      </div>
-    ) : (
-      <div className="wl-header__actions">
-        <Button variant="secondary" size="sm">
-          Log in
-        </Button>
-        <Button variant={variant === 'classic' ? 'accent' : 'primary'} size="sm">
-          Join
-        </Button>
-      </div>
-    )
-
   if (variant === 'compact') {
     return (
       <header className="wl-header wl-header--compact">
         <div className="wl-header__top">
           {menuButton}
           <Logo name={brandName} svg={logoSvg} />
-          {actions}
+          {renderActions('wl-header__actions')}
         </div>
         {nav}
       </header>
@@ -102,7 +104,7 @@ export function Header({ brandName, logoSvg, variant, menu, auth }: HeaderProps)
       <div className="wl-header__top">
         <Logo name={brandName} svg={logoSvg} />
         {nav}
-        {actions}
+        {renderActions('wl-header__actions')}
         {menuButton}
       </div>
     </header>

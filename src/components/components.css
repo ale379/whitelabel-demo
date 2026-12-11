@@ -318,9 +318,14 @@
   display: flex;
 }
 
-.wl-header__actions {
+.wl-header__actions,
+.wl-header__nav-actions {
   display: flex;
   gap: var(--space-2);
+}
+
+.wl-header__nav-actions {
+  display: none;
 }
 
 .wl-menu__icon {
@@ -340,7 +345,7 @@
 
 .wl-header__menu {
   display: none;
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 var(--space-4);
   border: 2px solid currentColor;
   border-radius: var(--radius-button);
@@ -423,8 +428,57 @@
     padding: var(--space-1) 0;
   }
 
-  .wl-header--compact .wl-header__nav.is-open ul {
+  /* Collapsed menu: every link is a full-width, thumb-sized row. */
+  .wl-header__nav.is-open {
+    padding-block: var(--space-2) var(--space-3);
+  }
+
+  .wl-header__nav.is-open ul {
+    gap: 0;
+  }
+
+  .wl-header__nav.is-open li {
+    border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  }
+
+  .wl-header__nav.is-open li li {
+    border-top: 0;
+  }
+
+  .wl-header__nav.is-open a {
+    display: flex;
     align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding: var(--space-2) 0;
+    border-bottom: 0;
+  }
+
+  .wl-header__nav.is-open ul.wl-header__sub a {
+    min-height: 40px;
+    padding: var(--space-1) 0;
+    font-weight: 600;
+  }
+
+  .wl-header__nav.is-open a[aria-current='page'] {
+    box-shadow: inset 3px 0 0 currentColor;
+    padding-left: var(--space-3);
+  }
+
+  .wl-header--compact .wl-header__nav.is-open ul {
+    align-items: stretch;
+  }
+
+  /* Log in and Join live in the open menu on narrow widths. */
+  .wl-header__nav.is-open .wl-header__nav-actions {
+    display: flex;
+    padding-top: var(--space-3);
+    border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  }
+
+  .wl-header__nav.is-open .wl-header__nav-actions .wl-button {
+    flex: 1;
+    min-height: 44px;
   }
 
   .wl-header--compact .wl-header__actions {
