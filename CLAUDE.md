@@ -30,7 +30,7 @@ npm run format:check  # Prettier, check only (CI runs this)
 npm test           # Vitest (run once); npm run test:watch to watch
 npm run preview   # serve the production build
 ```
-Node 20.19+ or 22.12+. Tests are Vitest tests next to the code: `*.test.ts` for logic and `*.test.tsx` for components (React Testing Library and user-event on jsdom, `src/test/setup.ts` adds jest-dom matchers, cleanup and a small `<dialog>` shim because jsdom lacks `showModal`). CI is `.github/workflows/ci.yml`: lint, format check, test, build on push to main and on pull requests. `.github/workflows/pages.yml` deploys `dist/` to GitHub Pages on push to main (Pages source must be set to GitHub Actions in the repo settings). `vite.config.ts` takes `base` from `BASE_PATH` (the workflow sets `/whitelabel-demo/`). Menu asset paths must go through `assetUrl()`, and never hard-code a leading `/` for files in `public/`.
+Node 20.19+ or 22.12+. Tests are Vitest tests next to the code: `*.test.ts` for logic and `*.test.tsx` for components (React Testing Library and user-event on jsdom, `src/test/setup.ts` adds jest-dom matchers, cleanup and a small `<dialog>` shim because jsdom lacks `showModal`). `src/a11y.test.tsx` runs axe-core (`src/test/axe.ts`) on every brand's lobby (logged out and in), the open join dialog, the style guide and the library page. Colour contrast is not checked by axe there (jsdom has no layout); the app checks contrast per colour pair itself. CI is `.github/workflows/ci.yml`: lint, format check, test, build on push to main and on pull requests. `.github/workflows/pages.yml` deploys `dist/` to GitHub Pages on push to main (Pages source must be set to GitHub Actions in the repo settings). `vite.config.ts` takes `base` from `BASE_PATH` (the workflow sets `/whitelabel-demo/`). Menu asset paths must go through `assetUrl()`, and never hard-code a leading `/` for files in `public/`.
 
 ## Stack
 Vite, React 19 with the React Compiler lint rules, TypeScript (strict, `erasableSyntaxOnly`, `verbatimModuleSyntax`), plain CSS with custom properties, `@fontsource` fonts (self-hosted, no Google Fonts requests), Vitest, ESLint 10 and Prettier (`.prettierrc.json`: no semicolons, single quotes, 100 columns). No UI framework and no CSS-in-JS.
@@ -152,5 +152,5 @@ Visible focus styles, labelled fields, keyboard-operable controls, `aria-pressed
 - Never commit secrets, `.env` files or `.claude/` (it is in `.gitignore`).
 
 ## Not done yet
-- Browser tests (Playwright) and an accessibility audit. Unit and component tests exist.
+- Browser tests (Playwright) and a manual keyboard and screen-reader pass of the Studio. Unit, component and axe tests exist.
 - Logo is not editable in the app (it is a file). Menu icons and images are paths, not uploads. Submenus are one level deep, and submenu entries have no icon or image field in the editor.

@@ -189,7 +189,7 @@ src/
 
 ## Tests
 
-`npm test` runs Vitest. Component tests (Testing Library on jsdom) cover Button, OddsTile, Input, JackpotBanner, JoinDialog, the lobby page (theming on its root, search, join dialog) and the brand library page (search, open in Studio). Logic tests cover contrast maths, brand, menu and logo validation (including unsafe links and logos), the shared and brand menu merge (replace, hide, order, login visibility, blank-link items), menu editing helpers, export round trips, and a check that every folder in `src/brands/` loads and is readable. A GitHub Actions workflow runs lint, tests and the build on every push and pull request.
+`npm test` runs Vitest. Component tests (Testing Library on jsdom) cover Button, OddsTile, Input, JackpotBanner, JoinDialog, the lobby page (theming on its root, search, join dialog) and the brand library page (search, open in Studio). An axe-core run checks every brand's lobby, the join dialog, the style guide and the library for accessibility violations (contrast is covered by the app's own per-pair check, since jsdom cannot measure it). Logic tests cover contrast maths, brand, menu and logo validation (including unsafe links and logos), the shared and brand menu merge (replace, hide, order, login visibility, blank-link items), menu editing helpers, export round trips, and a check that every folder in `src/brands/` loads and is readable. A GitHub Actions workflow runs lint, tests and the build on every push and pull request.
 
 ## Deploy
 
