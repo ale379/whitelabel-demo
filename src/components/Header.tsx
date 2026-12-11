@@ -1,4 +1,5 @@
-import { useId, useState } from 'react'
+import { useId, useRef, useState } from 'react'
+import type { KeyboardEvent } from 'react'
 import type { HeaderVariant } from '../brands/types.ts'
 import { visibleEntries } from '../menus/resolve.ts'
 import type { ResolvedMenu } from '../menus/resolve.ts'
@@ -25,6 +26,7 @@ interface HeaderProps {
 export function Header({ brandName, logoSvg, variant, menu, auth }: HeaderProps) {
   const [open, setOpen] = useState(false)
   const menuId = useId()
+  const buttonRef = useRef<HTMLButtonElement>(null)
   const entries = visibleEntries(menu, 'header', auth)
   const { title, showTitle } = menu.slots.header
 
@@ -74,8 +76,16 @@ export function Header({ brandName, logoSvg, variant, menu, auth }: HeaderProps)
     </nav>
   )
 
+  function closeOnEscape(event: KeyboardEvent<HTMLElement>) {
+    if (event.key === 'Escape' && open) {
+      setOpen(false)
+      buttonRef.current?.focus()
+    }
+  }
+
   const menuButton = (
     <button
+      ref={buttonRef}
       type="button"
       className="wl-header__menu"
       aria-expanded={open}
@@ -88,7 +98,7 @@ export function Header({ brandName, logoSvg, variant, menu, auth }: HeaderProps)
 
   if (variant === 'compact') {
     return (
-      <header className="wl-header wl-header--compact">
+      <header className="wl-header wl-header--compact" onKeyDown={closeOnEscape}>
         <div className="wl-header__top">
           {menuButton}
           <Logo name={brandName} svg={logoSvg} />
@@ -100,12 +110,13 @@ export function Header({ brandName, logoSvg, variant, menu, auth }: HeaderProps)
   }
 
   return (
-    <header className="wl-header wl-header--classic">
+    <header className="wl-header wl-header--classic" onKeyDown={closeOnEscape}>
       <div className="wl-header__top">
         <Logo name={brandName} svg={logoSvg} />
+        {/* The menu button comes before the links in the DOM so Tab goes from it into the menu. */}
+        {menuButton}
         {nav}
         {renderActions('wl-header__actions')}
-        {menuButton}
       </div>
     </header>
   )
